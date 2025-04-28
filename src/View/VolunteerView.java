@@ -88,15 +88,147 @@ public class VolunteerView {
         button.setBorder(RoundedBorder.createButtonRoundedBorder(button, 10, hexColor));
     }
 
-    public static JPanel createCommunityServicePanel() {
-        JPanel communityServicePanel = new JPanel();
+    //Create Panels for Each Button
+public static JPanel createCommunityServicePanel() {
+    JPanel communityServicePanel = new JPanel(new BorderLayout());
+    Color baseColor = Color.decode("#F1CC5C");
+    communityServicePanel.setBackground(baseColor);
+    communityServicePanel.setPreferredSize(new Dimension(820, 700));
 
-        //Michael Community Service Table
+    //Top Bar Panel
+    JPanel topBar = new JPanel(new BorderLayout());
+    topBar.setPreferredSize(new Dimension(820, 60));
+    topBar.setOpaque(false); //Transparent top bar
+    topBar.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));//Padding
 
-        //Heart Schedule
+    //Title Label
+    JLabel label = new JLabel("Community Service");
+    label.setFont(new Font("Inclusive Sans", Font.PLAIN, 20));
+    topBar.add(label, BorderLayout.WEST);
 
-        return communityServicePanel;
-    }
+    //Place Search Components on upper right corner of the top bar
+    JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    searchPanel.setOpaque(false); //Transparent search panel
+
+    JTextField searchBar = new JTextField(20);
+    JButton searchButton = new JButton("🔍");
+
+    //Search Components Customization
+    RoundedBorder.createTextFieldRoundedBorder(searchBar,10, Color.WHITE, Color.BLACK);
+    Color searchButtonColor = new Color(255, 153, 51);
+    searchButton.setForeground(Color.WHITE);
+    searchButton.setBorder(RoundedBorder.createButtonRoundedBorder(searchButton, 10, searchButtonColor));
+    searchButton.setContentAreaFilled(false);
+    searchButton.setBorderPainted(false);
+
+    searchPanel.add(searchBar);
+    searchPanel.add(searchButton);
+
+    //JTable for Community Service
+    //Michael Community Service
+
+    //Schedule Panel for Community Service
+    JPanel schedulePanel = new JPanel(new BorderLayout());
+    schedulePanel.setPreferredSize(new Dimension(820, 700)); //Size of panel
+    schedulePanel.setOpaque(false); //Set transparent background
+
+    //Schedule Information Panel
+    JPanel informationPanel = new JPanel(new GridBagLayout());
+    informationPanel.setOpaque(false);
+
+    GridBagConstraints gbc = new GridBagConstraints();
+    gbc.anchor = GridBagConstraints.WEST;
+    gbc.gridy = 0;
+
+    //Schedule ID Label
+    gbc.gridx = 0;
+    gbc.insets = new Insets(10, 20, 10, 50);
+    informationPanel.add(new JLabel("Schedule ID:"), gbc);
+
+    //Schedule ID Database
+    gbc.gridx = 1;
+    gbc.insets = new Insets(10, 5, 10, 20);
+    JLabel volunteerID = new JLabel("1234");
+    informationPanel.add(volunteerID, gbc);
+
+    //Schedule Date Label
+    gbc.gridy++;
+    gbc.gridx = 0;
+    gbc.insets = new Insets(10, 20, 10, 50);
+    informationPanel.add(new JLabel("Schedule Date:"), gbc);
+
+    //Schedule Date Database
+    gbc.gridx = 1;
+    gbc.insets = new Insets(10, 5, 10, 20);
+    informationPanel.add(new JLabel("April 20, 2025"), gbc);
+
+    //Start Time Label
+    gbc.gridy++;
+    gbc.gridx = 0;
+    gbc.insets = new Insets(10, 20, 10, 50);
+    informationPanel.add(new JLabel("Start Time:"), gbc);
+
+    //Start Time Database
+    gbc.gridx = 1;
+    gbc.insets = new Insets(10, 5, 10, 20);
+    informationPanel.add(new JLabel("1am"), gbc);
+
+    //End Time Label
+    gbc.gridy++;
+    gbc.gridx = 0;
+    gbc.insets = new Insets(10, 20, 10, 50);
+    informationPanel.add(new JLabel("End Time:"), gbc);
+
+    //End Time Database
+    gbc.gridx = 1;
+    gbc.insets = new Insets(10, 5, 10, 20);
+    informationPanel.add(new JLabel("3am"), gbc);
+
+    //Phone Number Label
+    gbc.gridy = 0;
+    gbc.gridx = 3;
+    gbc.insets = new Insets(10, 20, 10, 50);
+    informationPanel.add(new JLabel("Phone Number:"), gbc);
+
+    //Phone Number Database
+    gbc.gridy = 0;
+    gbc.gridx = 4;
+    gbc.insets = new Insets(10, 5, 10, 20);
+    informationPanel.add(new JLabel("12345678912"), gbc);
+
+    //Max Volunteers Label
+    gbc.gridy = 1;
+    gbc.gridx = 3;
+    gbc.insets = new Insets(10, 20, 10, 50);
+    informationPanel.add(new JLabel("Max Volunteers:"), gbc);
+
+    //Max Volunteers Database
+    gbc.gridy = 1;
+    gbc.gridx = 4;
+    gbc.insets = new Insets(10, 5, 10, 20);
+    informationPanel.add(new JLabel("5"), gbc);
+
+    //Register Community Service Button Panel
+    JButton registerCommunityServiceButton = new JButton("Register");
+    gbc.gridy = 3;
+    gbc.gridx = 15;
+    gbc.insets = new Insets(15, 200, 0, 0);
+    informationPanel.add(registerCommunityServiceButton, gbc);
+
+    schedulePanel.add(informationPanel, BorderLayout.SOUTH);
+
+    JPanel southPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    southPanel.setPreferredSize(new Dimension(820, 180));
+    southPanel.setOpaque(false);
+    southPanel.add(informationPanel);
+    schedulePanel.add(southPanel, BorderLayout.SOUTH);
+
+    topBar.add(searchPanel, BorderLayout.EAST);
+    communityServicePanel.add(topBar, BorderLayout.NORTH);
+    communityServicePanel.add(schedulePanel, BorderLayout.SOUTH);
+
+    return communityServicePanel;
+}
 
     public static JPanel createParticipationPanel() {
         JPanel participationPanel = new JPanel();
