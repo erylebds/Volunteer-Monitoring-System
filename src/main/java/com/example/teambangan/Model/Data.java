@@ -1,0 +1,304 @@
+package com.example.teambangan.Model;
+
+import java.sql.*;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Data {
+
+    private final static Connection con = getConnection();
+
+    private static Connection getConnection() {
+        try {
+            return DriverManager.getConnection("jdbc:mysql://localhost:3306/volunteers?user=root&password");
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static Volunteer getVolunteer(String email, String password) {
+        try {
+            String query = "SELECT * FROM volunteer WHERE email=? AND password=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, email);
+            ps.setString(2, password);
+            return getVolunteer(ps.executeQuery());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static Volunteer getVolunteer(String email) {
+        try {
+            String query = "SELECT * FROM volunteer WHERE email=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, email);
+            return getVolunteer(ps.executeQuery());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static Volunteer getVolunteer(ResultSet rs) throws SQLException {
+        Volunteer volunteer = null;
+        while (rs.next()) {
+            volunteer = new Volunteer(
+                    rs.getInt(1),
+                    rs.getString(2),
+                    rs.getString(3),
+                    rs.getString(4),
+                    rs.getString(5),
+                    rs.getString(6),
+                    rs.getString(7),
+                    rs.getDate(8).toLocalDate());
+        }
+        return volunteer;
+    }
+
+    public static void addVolunteer(String fName, String lName, String email, String passwd, String phone) {
+        try {
+            String query = "INSERT INTO volunteer(first_name, last_name, email, password, phone_number, status, date_joined) VALUES(?,?,?,?,?,?,?)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, fName);
+            ps.setString(2, lName);
+            ps.setString(3, email);
+            ps.setString(4, passwd);
+            ps.setString(5, phone);
+            ps.setString(6, "Active");
+            ps.setDate(7, Date.valueOf(LocalDate.now()));
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static List<Schedule> getAvailableSchedules(int volunteerID) {
+        try {
+            String query = "SELECT schedule_id, service_id, schedule_date, service_name, start_time, end_time, location, max_volunteers, COUNT(case when confirmation_status='confirmed' then confirmation_status end) volunteer_count, volunteer_id FROM community_service NATURAL JOIN schedule NATURAL JOIN volunteer_participation WHERE volunteer_id!=? GROUP BY schedule_id, volunteer_id HAVING volunteer_count < max_volunteers";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setInt(1, volunteerID);
+            List<Schedule> schedules = new ArrayList<>();
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                int sID = rs.getInt(1);
+                int csID = rs.getInt(2);
+                LocalDate date = rs.getDate(3).toLocalDate();
+                String csName = rs.getString(4);
+                LocalTime start = rs.getTime(5).toLocalTime();
+                LocalTime end = rs.getTime(6).toLocalTime();
+                String location = rs.getString(7);
+                int maxVolunteers = rs.getInt(8);
+                schedules.add(new Schedule(sID, csID, csName, date, start, end, location, maxVolunteers));
+            }
+            return schedules;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static Organization getOrganization(String orgName, String password) {
+        try {
+            String query = "SELECT * FROM organization WHERE org_name=? AND password=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, orgName);
+            ps.setString(2, password);
+            return getOrganization(ps.executeQuery());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static Organization getOrganization(String orgName) {
+        try {
+            String query = "SELECT * FROM organization WHERE org_name=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, orgName);
+            return getOrganization(ps.executeQuery());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static Organization getOrganization(ResultSet rs) throws SQLException {
+        Organization organization = null;
+        while (rs.next()) {
+            organization = new Organization(
+                    rs.getInt(1),
+                    rs.getString(2),
+                    rs.getString(3),
+                    rs.getString(4),
+                    rs.getString(5),
+                    rs.getString(6),
+                    rs.getString(7));
+        }
+        return organization;
+    }
+
+    public static void addOrganization(String orgName, String phone, String address, String passwd, String website, String mission) {
+        try {
+            String query = "INSERT INTO organization(org_name, contact_info, address, password, website, mission_statement) VALUES(?,?,?,?,?,?)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, orgName);
+            ps.setString(2, phone);
+            ps.setString(3, address);
+            ps.setString(4, passwd);
+            ps.setString(5, website);
+            ps.setString(6, mission);
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static List<CommunityService> getServices(int orgID) {
+        try {
+            String query = "SELECT * FROM community_service WHERE org_id=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setInt(1, orgID);
+            List<CommunityService> services = new ArrayList<>();
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                services.add(new CommunityService(
+                        rs.getInt(1),
+                        rs.getInt(2),
+                        rs.getString(3),
+                        rs.getString(4),
+                        rs.getString(5),
+                        rs.getString(6)
+                ));
+            }
+            return services;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static CommunityService getService(String name) {
+        try {
+            String query = "SELECT * FROM community_service WHERE service_name=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, name);
+            ResultSet rs = ps.executeQuery();
+            CommunityService cs = null;
+            while (rs.next()) {
+                cs = new CommunityService(
+                        rs.getInt(1),
+                        rs.getInt(2),
+                        rs.getString(3),
+                        rs.getString(4),
+                        rs.getString(5),
+                        rs.getString(6)
+                );
+            }
+            return cs;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void addService(int orgID, String name, String type, String desc, String category) {
+        try {
+            String query = "INSERT INTO community_service(org_id, service_name, service_type, description, category) VALUES(?,?,?,?,?)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setInt(1, orgID);
+            ps.setString(2, name);
+            ps.setString(3, type);
+            ps.setString(4, desc);
+            ps.setString(5, category);
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void editService(int serviceID, String newName, String newType, String newDesc, String newCategory) {
+        try {
+            String query = "UPDATE community_service SET service_name=?, service_type=?, description=?, category=? WHERE service_id=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, newName);
+            ps.setString(2, newType);
+            ps.setString(3, newDesc);
+            ps.setString(4, newCategory);
+            ps.setInt(5, serviceID);
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static List<Schedule> getSchedules(int orgID) {
+        try {
+            String query = "SELECT schedule_id, service_id, service_name, schedule_date, start_time, end_time, location, max_volunteers FROM community_service NATURAL JOIN schedule WHERE org_id=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setInt(1, orgID);
+            ResultSet rs = ps.executeQuery();
+            List<Schedule> schedules = new ArrayList<>();
+            while (rs.next()) {
+                schedules.add(new Schedule(
+                        rs.getInt(1),
+                        rs.getInt(2),
+                        rs.getString(3),
+                        rs.getDate(4).toLocalDate(),
+                        rs.getTime(5).toLocalTime(),
+                        rs.getTime(6).toLocalTime(),
+                        rs.getString(7),
+                        rs.getInt(8)
+                ));
+            }
+            return schedules;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void addSchedule(int serviceID, LocalDate date, LocalTime startTime, LocalTime endTime, String location, int maxVolunteers) {
+        try {
+            String query = "INSERT INTO schedule(service_id, schedule_date, start_time, end_time, location, max_volunteers) VALUES(?,?,?,?,?,?)";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setInt(1, serviceID);
+            ps.setDate(2, Date.valueOf(date));
+            ps.setTime(3, Time.valueOf(startTime));
+            ps.setTime(4, Time.valueOf(endTime));
+            ps.setString(5, location);
+            ps.setInt(6, maxVolunteers);
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void editSchedule(int scheduleID, LocalDate date, LocalTime startTime, LocalTime endTime, String location, int maxVolunteers) {
+        try {
+            String query = "UPDATE schedule SET schedule_date=?, start_time=?, end_time=?, location=?, max_volunteers=? WHERE schedule_id=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setDate(1, Date.valueOf(date));
+            ps.setTime(2, Time.valueOf(startTime));
+            ps.setTime(3, Time.valueOf(endTime));
+            ps.setString(4, location);
+            ps.setInt(5, maxVolunteers);
+            ps.setInt(6, scheduleID);
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void editOrganization(int orgID, String orgName, String phoneNum, String address, String website, String mission) {
+        try {
+            String query = "UPDATE organization SET org_name=?, contact_info=?, address=?, website=?, mission_statement=? WHERE org_id=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, orgName);
+            ps.setString(2, phoneNum);
+            ps.setString(3, address);
+            ps.setString(4, website);
+            ps.setString(5, mission);
+            ps.setInt(6, orgID);
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+}

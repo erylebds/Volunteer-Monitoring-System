@@ -1,0 +1,17 @@
+SET-UP:
+1. load maven project
+2. create mysql schema called 'volunteers'
+3. import the volunteers.sql file in this project folder to that schema
+
+TO-DO LIST: (feel free to add)
+- improve styling
+- sorting for all tables
+- search functionality
+- available schedules should not include past schedules
+- add schedules for future dates to schema
+- community service registration (volunteer)
+- volunteer participation view and hours tracking either through check-in & check-out or inputting hours directly (volunteer)
+- profile view and edit functionality (volunteer)
+- volunteers view (organization)
+- volunteer logs view (organization)
+- password change (volunteer & organization)

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="a9014ff4-747e-420d-aeb8-2ac1636412a2" name="Changes" comment="Merge changes from javafx branch">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/221team_bangan.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Read Me" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mvnw" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/mvnw.cmd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/LoginController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/OrgProfileController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/OrganizationController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/SchedulesController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/ServicesController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/VolunteerController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/WrapperController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Main.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/CommunityService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Data.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Organization.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/OrganizationModel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Schedule.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/SchedulesModel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/ServicesModel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Volunteer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/VolunteerModel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/GUI.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/LoginView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/OrgProfileView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/OrganizationView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/SchedulesView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/ServicesView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolunteerView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/WrapperView.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/module-info.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/css/stylesheet.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/images/profile-icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/LoginController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/OrgProfileController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/OrganizationController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/SchedulesController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/ServicesController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/VolunteerController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/WrapperController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Main.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/CommunityService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Data.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Organization.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/OrganizationModel.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Schedule.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/SchedulesModel.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/ServicesModel.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Volunteer.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/VolunteerModel.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/GUI.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/LoginView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/OrgProfileView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/OrganizationView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/SchedulesView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/ServicesView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/VolunteerView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/WrapperView.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/css/stylesheet.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/images/profile-icon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/module-info.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/volunteers.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/TeamBangan.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/mysql_connector_j_9_3_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mysql-connector-j-9.3.0.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/DatabaseConnection.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/JavaVM.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/Organization.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/Session.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/Volunteer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/OrganizationView.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RoundedBorder$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RoundedBorder$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RoundedBorder$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RoundedBorder$4.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RoundedBorder$5.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RoundedBorder.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/VolunteerView.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/res/profileIcon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/DatabaseConnection.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/VolunteerController.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/JavaVM.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Model/CommunityService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Model/Organization.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Model/Schedule.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Model/Session.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Model/Volunteer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/LoginView.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/OrganizationView.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/RegisterView.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/RoundedBorder.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/VolunteerView.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/volunteer.sql" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 4
+}]]></component>
+  <component name="ProjectId" id="2wOsuupHKwA2AUSzYKbuQQT103v" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "project.structure.last.edited": "Libraries",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0"
+  }
+}]]></component>
+  <component name="RunManager" selected="Application.Main">
+    <configuration name="JavaVM" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="JavaVM" />
+      <module name="TeamBangan" />
+      <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.example.teambangan.Main" />
+      <module name="teambangan" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.example.teambangan.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="Application.Main" />
+      <item itemvalue="Application.JavaVM" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.Main" />
+        <item itemvalue="Application.JavaVM" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a9014ff4-747e-420d-aeb8-2ac1636412a2" name="Changes" comment="" />
+      <created>1745924183702</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1745924183702</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Merge changes from javafx branch" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge changes from javafx branch" />
+  </component>
+</project>
