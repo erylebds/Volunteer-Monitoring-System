@@ -143,7 +143,27 @@ INSERT INTO `schedule` VALUES
 (17,9,'2025-04-07','12:00:00','16:00:00','Feeding Hands Community Center, Foodville',60),
 (18,9,'2025-04-12','12:00:00','16:00:00','Feeding Hands Community Center, Foodville',60),
 (19,10,'2025-04-10','09:00:00','13:00:00','SafeTown Municipal Building',40),
-(20,10,'2025-04-15','09:00:00','13:00:00','SafeTown Municipal Building',40);
+(20,10,'2025-04-15','09:00:00','13:00:00','SafeTown Municipal Building',40),
+(21,1,'2025-06-05','08:00:00','14:00:00','City Park Amphitheater, Cityville',50),
+(22,1,'2025-06-11','10:00:00','14:00:00','City Park Amphitheater, Cityville',50),
+(23,2,'2025-06-02','09:00:00','12:00:00','Main Branch Library, Booktown',30),
+(24,2,'2025-06-10','09:00:00','12:00:00','Main Branch Library, Booktown',30),
+(25,3,'2025-07-05','08:00:00','12:00:00','Oakwood Community Garden, GreenCity',20),
+(26,3,'2025-07-10','08:00:00','12:00:00','Oakwood Community Garden, GreenCity',20),
+(27,4,'2025-07-20','09:00:00','13:00:00','Health Clinic Parking Lot, Healthville',40),
+(28,4,'2025-07-25','09:00:00','13:00:00','Health Clinic Parking Lot, Healthville',40),
+(29,5,'2025-08-01','11:00:00','15:00:00','Pet Adoption Center, Petland',25),
+(30,5,'2025-08-14','11:00:00','15:00:00','Pet Adoption Center, Petland',25),
+(31,6,'2025-08-10','13:00:00','17:00:00','TechReach HQ, TechCity',20),
+(32,6,'2025-08-16','13:00:00','17:00:00','TechReach HQ, TechCity',20),
+(33,7,'2025-09-03','08:00:00','12:00:00','Waterside School District, Waterside',50),
+(34,7,'2025-09-08','08:00:00','12:00:00','Waterside School District, Waterside',50),
+(35,8,'2025-09-05','10:00:00','14:00:00','Leadtown Youth Center',30),
+(36,8,'2025-09-10','10:00:00','14:00:00','Leadtown Youth Center',30),
+(37,9,'2025-10-07','12:00:00','16:00:00','Feeding Hands Community Center, Foodville',60),
+(38,9,'2025-10-12','12:00:00','16:00:00','Feeding Hands Community Center, Foodville',60),
+(39,10,'2025-10-10','09:00:00','13:00:00','SafeTown Municipal Building',40),
+(40,10,'2025-10-15','09:00:00','13:00:00','SafeTown Municipal Building',40);
 /*!40000 ALTER TABLE `schedule` ENABLE KEYS */;
 UNLOCK TABLES;
 
