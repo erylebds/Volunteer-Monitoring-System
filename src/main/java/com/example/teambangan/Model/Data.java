@@ -76,7 +76,7 @@ public class Data {
 
     public static List<Schedule> getAvailableSchedules(int volunteerID) {
         try {
-            String query = "SELECT schedule_id, service_id, schedule_date, service_name, start_time, end_time, location, max_volunteers, COUNT(case when confirmation_status='confirmed' then confirmation_status end) volunteer_count, volunteer_id FROM community_service NATURAL JOIN schedule NATURAL JOIN volunteer_participation WHERE volunteer_id!=? GROUP BY schedule_id, volunteer_id HAVING volunteer_count < max_volunteers";
+            String query = "SELECT schedule_id, service_id, schedule_date, service_name, start_time, end_time, location, max_volunteers, COUNT(case when confirmation_status='confirmed' then confirmation_status end) volunteer_count, COUNT(case when volunteer_id=? then volunteer_id end) matching_volunteer_id FROM community_service NATURAL JOIN schedule NATURAL LEFT JOIN volunteer_participation GROUP BY schedule_id HAVING matching_volunteer_id = 0 AND volunteer_count < max_volunteers AND CURDATE() < schedule_date ORDER BY schedule_date, start_time";
             PreparedStatement ps = con.prepareStatement(query);
             ps.setInt(1, volunteerID);
             List<Schedule> schedules = new ArrayList<>();
