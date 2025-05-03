@@ -53,14 +53,16 @@ public class VolProfileView implements Builder<Region> {
     }
 
     private Node createProfileDetails() {
-        return GUI.createVBox(10, new Insets(0), Pos.TOP_LEFT,
-                GUI.createBoundLabelInt("Volunteer ID:", model.idProperty()),
-                GUI.createBoundLabelRow("First Name:", model.fNameProperty()),
-                GUI.createBoundLabelRow("Last Name:", model.lNameProperty()),
-                GUI.createBoundLabelRow("Email:", model.emailProperty()),
-                GUI.createBoundLabelRow("Phone Number:", model.phoneProperty()),
-                GUI.createBoundLabelRow("Status:", model.statusProperty()),
-                GUI.createBoundLabelRowDate("Date Joined:", model.joinDateProperty()),
+        return GUI.createVBox(30, new Insets(0), Pos.TOP_LEFT,
+                GUI.createVBox(10, new Insets(0), Pos.TOP_LEFT,
+                        GUI.createLabelRow("Volunteer ID:", String.valueOf(model.getId())),
+                        GUI.createBoundLabelRow("First Name:", model.fNameProperty()),
+                        GUI.createBoundLabelRow("Last Name:", model.lNameProperty())),
+                GUI.createVBox(10, new Insets(0), Pos.TOP_LEFT,
+                        GUI.createBoundLabelRow("Email:", model.emailProperty()),
+                        GUI.createBoundLabelRow("Phone Number:", model.phoneProperty()),
+                        GUI.createBoundLabelRow("Status:", model.statusProperty()),
+                        GUI.createLabelRow("Date Joined:", model.getFormattedJoinDate())),
                 GUI.createButton("Edit Profile", this::showEditProfileDialog)
         );
     }

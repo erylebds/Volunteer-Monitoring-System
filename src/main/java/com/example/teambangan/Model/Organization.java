@@ -26,7 +26,7 @@ public class Organization {
     }
 
     public Organization(Organization org) {
-        this.id.set(org.getID());
+        this.id.set(org.getId());
         this.orgName.set(org.getOrgName());
         this.phoneNum.set(org.getPhoneNum());
         this.address.set(org.getAddress());
@@ -34,7 +34,7 @@ public class Organization {
         this.mission.set(org.getMission());
     }
 
-    public int getID() {
+    public int getId() {
         return id.get();
     }
 
@@ -50,20 +50,12 @@ public class Organization {
         return address.get();
     }
 
-    public String getPassword() {
-        return password.get();
-    }
-
     public String getWebsite() {
         return website.get();
     }
 
     public String getMission() {
         return mission.get();
-    }
-
-    public IntegerProperty idProperty() {
-        return id;
     }
 
     public void setOrgName(String orgName) {
@@ -96,10 +88,6 @@ public class Organization {
 
     public StringProperty addressProperty() {
         return address;
-    }
-
-    public StringProperty passwordProperty() {
-        return password;
     }
 
     public StringProperty websiteProperty() {

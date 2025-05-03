@@ -8,14 +8,14 @@ import javafx.scene.layout.Region;
 
 public class OrgProfileController {
 
-    private final Organization orgModel;
-    private final Organization editedOrgModel;
+    private final Organization model;
+    private final Organization editedModel;
     private final OrgProfileView view;
 
-    public OrgProfileController(Organization orgModel) {
-        this.orgModel = orgModel;
-        this.editedOrgModel = new Organization(orgModel);
-        this.view = new OrgProfileView(orgModel, editedOrgModel, this::updateOrgProfile);
+    public OrgProfileController(Organization model) {
+        this.model = model;
+        this.editedModel = new Organization(model);
+        this.view = new OrgProfileView(model, editedModel, this::updateOrgProfile);
     }
 
     public Region getView() {
@@ -23,11 +23,11 @@ public class OrgProfileController {
     }
 
     private void updateOrgProfile() {
-        String newOrgName = editedOrgModel.getOrgName();
-        String newPhoneNum = editedOrgModel.getPhoneNum();
-        String newAddress = editedOrgModel.getAddress();
-        String newWebsite = editedOrgModel.getWebsite();
-        String newMission = editedOrgModel.getMission();
+        String newOrgName = editedModel.getOrgName();
+        String newPhoneNum = editedModel.getPhoneNum();
+        String newAddress = editedModel.getAddress();
+        String newWebsite = editedModel.getWebsite();
+        String newMission = editedModel.getMission();
 
         if (newOrgName.isEmpty()
                 || newPhoneNum.isEmpty()
@@ -38,31 +38,31 @@ public class OrgProfileController {
             return;
         }
 
-        if (newOrgName.equals(orgModel.getOrgName())
-                && newPhoneNum.equals(orgModel.getPhoneNum())
-                && newAddress.equals(orgModel.getAddress())
-                && newWebsite.equals(orgModel.getWebsite())
-                && newMission.equals(orgModel.getMission())) {
+        if (newOrgName.equals(model.getOrgName())
+                && newPhoneNum.equals(model.getPhoneNum())
+                && newAddress.equals(model.getAddress())
+                && newWebsite.equals(model.getWebsite())
+                && newMission.equals(model.getMission())) {
             GUI.showInfo("No changes were made.");
             return;
         }
 
-        if (!newOrgName.equals(orgModel.getOrgName()) && Data.getOrganization(newOrgName) != null) {
+        if (!newOrgName.equals(model.getOrgName()) && Data.getOrganization(newOrgName) != null) {
             GUI.showError("The name " + newOrgName + " is taken.");
             return;
         }
 
-        Data.editOrganization(orgModel.getID(), newOrgName, newPhoneNum, newAddress, newWebsite, newMission);
+        Data.editOrganization(model.getId(), newOrgName, newPhoneNum, newAddress, newWebsite, newMission);
         updateOrgModel(newOrgName, newPhoneNum, newAddress, newWebsite, newMission);
         GUI.showInfo("Successfully saved changes.");
     }
 
     private void updateOrgModel(String orgName, String phoneNum, String address, String website, String mission) {
-        orgModel.setOrgName(orgName);
-        orgModel.setPhoneNum(phoneNum);
-        orgModel.setAddress(address);
-        orgModel.setWebsite(website);
-        orgModel.setMission(mission);
+        model.setOrgName(orgName);
+        model.setPhoneNum(phoneNum);
+        model.setAddress(address);
+        model.setWebsite(website);
+        model.setMission(mission);
     }
 
 }

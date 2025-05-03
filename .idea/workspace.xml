@@ -5,16 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a9014ff4-747e-420d-aeb8-2ac1636412a2" name="Changes" comment="Merge changes from javafx branch">
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/VolProfileController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolProfileView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/OrgProfileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/OrgProfileController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/SchedulesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/SchedulesController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/ServicesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/ServicesController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/VolProfileController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/VolProfileController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Data.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Organization.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Organization.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Volunteer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Volunteer.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/GUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/GUI.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolunteerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/OrgProfileView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/OrgProfileView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolProfileView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolProfileView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Volunteer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Volunteer.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/GUI.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/GUI.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/module-info.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/module-info.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,18 +47,18 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
-    "project.structure.last.edited": "Libraries",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "editor.preferences.folding"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.folding&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Application.Main">
     <configuration name="JavaVM" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="JavaVM" />

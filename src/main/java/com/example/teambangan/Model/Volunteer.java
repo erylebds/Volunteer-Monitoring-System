@@ -3,6 +3,7 @@ package com.example.teambangan.Model;
 import javafx.beans.property.*;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Volunteer {
     private final IntegerProperty id = new SimpleIntegerProperty(0);
@@ -36,10 +37,6 @@ public class Volunteer {
         this.joinDate.set(volunteer.getJoinDate());
     }
 
-    public IntegerProperty idProperty() {
-        return id;
-    }
-
     public StringProperty fNameProperty() {
         return fName;
     }
@@ -52,10 +49,6 @@ public class Volunteer {
         return email;
     }
 
-    public StringProperty passwordProperty() {
-        return password;
-    }
-
     public StringProperty phoneProperty() {
         return phone;
     }
@@ -64,16 +57,8 @@ public class Volunteer {
         return status;
     }
 
-    public ObjectProperty<LocalDate> joinDateProperty() {
-        return joinDate;
-    }
-
     public int getId() {
         return id.get();
-    }
-
-    public void setId(int id) {
-        this.id.set(id);
     }
 
     public String getfName() {
@@ -104,10 +89,6 @@ public class Volunteer {
         return password.get();
     }
 
-    public void setPassword(String password) {
-        this.password.set(password);
-    }
-
     public String getPhone() {
         return phone.get();
     }
@@ -128,8 +109,8 @@ public class Volunteer {
         return joinDate.get();
     }
 
-    public void setJoinDate(LocalDate joinDate) {
-        this.joinDate.set(joinDate);
+    public String getFormattedJoinDate() {
+        return DateTimeFormatter.ofPattern("MMM d uuuu").format(joinDate.get());
     }
 
 }

@@ -16,13 +16,13 @@ import java.util.Objects;
 
 public class OrgProfileView implements Builder<Region> {
 
-    private final Organization orgModel;
-    private final Organization editedOrgModel;
+    private final Organization model;
+    private final Organization editedModel;
     private final Runnable updateProfile;
 
-    public OrgProfileView(Organization orgModel, Organization editedOrgModel, Runnable updateProfile) {
-        this.orgModel = orgModel;
-        this.editedOrgModel = editedOrgModel;
+    public OrgProfileView(Organization model, Organization editedModel, Runnable updateProfile) {
+        this.model = model;
+        this.editedModel = editedModel;
         this.updateProfile = updateProfile;
     }
 
@@ -54,13 +54,13 @@ public class OrgProfileView implements Builder<Region> {
 
     private Node createProfileDetails() {
         return GUI.createVBox(10, new Insets(0), Pos.TOP_LEFT,
-                GUI.createBoundLabelInt("Organization ID:", orgModel.idProperty()),
-                GUI.createBoundLabelRow("Organization Name:", orgModel.orgNameProperty()),
-                GUI.createBoundLabelRow("Contact Number:", orgModel.phoneNumProperty()),
-                GUI.createBoundLabelRow("Address:", orgModel.addressProperty()),
-                GUI.createBoundLabelRow("Website:", orgModel.websiteProperty()),
+                GUI.createLabelRow("Organization ID:", String.valueOf(model.getId())),
+                GUI.createBoundLabelRow("Organization Name:", model.orgNameProperty()),
+                GUI.createBoundLabelRow("Contact Number:", model.phoneNumProperty()),
+                GUI.createBoundLabelRow("Address:", model.addressProperty()),
+                GUI.createBoundLabelRow("Website:", model.websiteProperty()),
                 GUI.createVBox(5, new Insets(0), Pos.TOP_LEFT,
-                        new Label("Mission Statement:"), GUI.createBoundLabel(orgModel.missionProperty())),
+                        new Label("Mission Statement:"), GUI.createBoundLabel(model.missionProperty())),
                 GUI.createButton("Edit Profile", this::showEditProfileDialog)
         );
     }
@@ -72,11 +72,11 @@ public class OrgProfileView implements Builder<Region> {
     private Region createEditProfileDialog() {
         int width = 265;
         return GUI.createVBox(10, new Insets(30), Pos.CENTER,
-                GUI.createInputRow("Organization Name:", editedOrgModel.orgNameProperty(), width),
-                GUI.createInputRow("Contact Number:", editedOrgModel.phoneNumProperty(), width),
-                GUI.createInputRow("Address:", editedOrgModel.addressProperty(), width),
-                GUI.createInputRow("Website:", editedOrgModel.websiteProperty(), width),
-                GUI.createInputRow("Mission Statement:", editedOrgModel.missionProperty(), width));
+                GUI.createInputRow("Organization Name:", editedModel.orgNameProperty(), width),
+                GUI.createInputRow("Contact Number:", editedModel.phoneNumProperty(), width),
+                GUI.createInputRow("Address:", editedModel.addressProperty(), width),
+                GUI.createInputRow("Website:", editedModel.websiteProperty(), width),
+                GUI.createInputRow("Mission Statement:", editedModel.missionProperty(), width));
     }
 
 }

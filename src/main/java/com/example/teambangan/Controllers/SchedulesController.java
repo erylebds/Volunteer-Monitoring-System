@@ -15,7 +15,7 @@ public class SchedulesController {
     private final SchedulesView view;
 
     public SchedulesController(OrganizationModel orgModel) {
-        this.model = new SchedulesModel(orgModel.getOrganization().getID());
+        this.model = new SchedulesModel(orgModel.getOrganization().getId());
         this.view = new SchedulesView(model, this::addSchedule, this::updateSchedule);
     }
 

@@ -14,7 +14,7 @@ public class ServicesController {
     private final ServicesView view;
 
     public ServicesController(OrganizationModel orgModel) {
-        this.model = new ServicesModel(orgModel.getOrganization().getID());
+        this.model = new ServicesModel(orgModel.getOrganization().getId());
         this.view = new ServicesView(model, this::addService, this::editService);
     }
 

@@ -301,4 +301,20 @@ public class Data {
         }
     }
 
+    public static void editVolunteer(int volID, String fName, String lName, String email, String phoneNum, String status) {
+        try {
+            String query = "UPDATE volunteer SET first_name=?, last_name=?, email=?, phone_number=?, status=? WHERE volunteer_id=?";
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, fName);
+            ps.setString(2, lName);
+            ps.setString(3, email);
+            ps.setString(4, phoneNum);
+            ps.setString(5, status);
+            ps.setInt(6, volID);
+            ps.execute();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }
