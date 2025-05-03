@@ -1,6 +1,7 @@
 package com.example.teambangan.Views;
 
 import com.example.teambangan.Controllers.VolProfileController;
+import com.example.teambangan.Controllers.VolSchedulesController;
 import com.example.teambangan.Model.Data;
 import com.example.teambangan.Model.Schedule;
 import com.example.teambangan.Model.VolunteerModel;
@@ -33,7 +34,7 @@ public class VolunteerView implements Builder<Region> {
         BorderPane results = new BorderPane();
         results.setTop(createHeader());
         results.setLeft(createNavPanel(results));
-        results.setCenter(GUI.createCenterPane(availableSchedules()));
+        results.setCenter(availableSchedules());
         return results;
     }
 
@@ -59,31 +60,7 @@ public class VolunteerView implements Builder<Region> {
     }
 
     private Region availableSchedules() {
-        TableView<Schedule> results = new TableView<>();
-
-        TableColumn<Schedule, String> dateCol = new TableColumn<>("Date");
-        dateCol.setCellValueFactory(new PropertyValueFactory<>("formattedDate"));
-        results.getColumns().add(dateCol);
-
-        TableColumn<Schedule, String> timeCol = new TableColumn<>("Time");
-        timeCol.setCellValueFactory(new PropertyValueFactory<>("formattedTime"));
-        results.getColumns().add(timeCol);
-
-        TableColumn<Schedule, String> csNameCol = new TableColumn<>("Service");
-        csNameCol.setCellValueFactory(new PropertyValueFactory<>("serviceName"));
-        results.getColumns().add(csNameCol);
-
-        TableColumn<Schedule, String> locationCol = new TableColumn<>("Location");
-        locationCol.setCellValueFactory(new PropertyValueFactory<>("location"));
-        results.getColumns().add(locationCol);
-
-        TableColumn<Schedule, Integer> maxVolunteersCol = new TableColumn<>("Max Volunteers");
-        maxVolunteersCol.setCellValueFactory(new PropertyValueFactory<>("maxVolunteers"));
-        results.getColumns().add(maxVolunteersCol);
-
-        results.setItems(FXCollections.observableArrayList(Data.getAvailableSchedules(model.getVolunteer().getId())));
-        results.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        return results;
+        return GUI.createCenterPane(new VolSchedulesController(model.getVolunteer().getId()).getView());
     }
 
     private Region volunteerParticipation() {

@@ -4,18 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a9014ff4-747e-420d-aeb8-2ac1636412a2" name="Changes" comment="Implement update operation for volunteer profile">
+    <list default="true" id="a9014ff4-747e-420d-aeb8-2ac1636412a2" name="Changes" comment="Fix getAvailableSchedules">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/VolSchedulesController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/VolSchedulesModel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolSchedulesView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Data.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/Data.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/OrgProfileController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/OrgProfileController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/SchedulesController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/SchedulesController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/ServicesController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/ServicesController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/SchedulesController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Controllers/OrgSchedulesController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/SchedulesModel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Model/OrgSchedulesModel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/OrganizationView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/OrganizationView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/SchedulesView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/OrgSchedulesView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolProfileView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolProfileView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/teambangan/Views/VolunteerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Controllers/SchedulesController.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Data.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Data.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Organization.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Organization.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Volunteer.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Model/Volunteer.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/GUI.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/GUI.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/OrgProfileView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/OrgProfileView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/volunteers.sql" beforeDir="false" afterPath="$PROJECT_DIR$/volunteers.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/VolProfileView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/VolProfileView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/VolunteerView.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/teambangan/Views/VolunteerView.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -106,7 +109,23 @@
       <option name="project" value="LOCAL" />
       <updated>1746259732604</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Add future schedules to schema">
+      <option name="closed" value="true" />
+      <created>1746265962008</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1746265962008</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Fix getAvailableSchedules">
+      <option name="closed" value="true" />
+      <created>1746266041166</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1746266041166</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -123,6 +142,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Merge changes from javafx branch" />
     <MESSAGE value="Implement update operation for volunteer profile" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implement update operation for volunteer profile" />
+    <MESSAGE value="Add future schedules to schema" />
+    <MESSAGE value="Fix getAvailableSchedules" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fix getAvailableSchedules" />
   </component>
 </project>

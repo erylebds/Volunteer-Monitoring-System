@@ -63,8 +63,7 @@ public class VolProfileView implements Builder<Region> {
                         GUI.createBoundLabelRow("Phone Number:", model.phoneProperty()),
                         GUI.createBoundLabelRow("Status:", model.statusProperty()),
                         GUI.createLabelRow("Date Joined:", model.getFormattedJoinDate())),
-                GUI.createButton("Edit Profile", this::showEditProfileDialog)
-        );
+                GUI.createButton("Edit Profile", this::showEditProfileDialog));
     }
 
     private void showEditProfileDialog() {

@@ -2,21 +2,21 @@ package com.example.teambangan.Controllers;
 
 import com.example.teambangan.Model.*;
 import com.example.teambangan.Views.GUI;
-import com.example.teambangan.Views.SchedulesView;
+import com.example.teambangan.Views.OrgSchedulesView;
 import javafx.scene.layout.Region;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-public class SchedulesController {
+public class OrgSchedulesController {
 
-    private final SchedulesModel model;
-    private final SchedulesView view;
+    private final OrgSchedulesModel model;
+    private final OrgSchedulesView view;
 
-    public SchedulesController(OrganizationModel orgModel) {
-        this.model = new SchedulesModel(orgModel.getOrganization().getId());
-        this.view = new SchedulesView(model, this::addSchedule, this::updateSchedule);
+    public OrgSchedulesController(OrganizationModel orgModel) {
+        this.model = new OrgSchedulesModel(orgModel.getOrganization().getId());
+        this.view = new OrgSchedulesView(model, this::addSchedule, this::updateSchedule);
     }
 
     public Region getView() {

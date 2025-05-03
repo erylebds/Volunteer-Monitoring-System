@@ -1,7 +1,7 @@
 package com.example.teambangan.Views;
 
 import com.example.teambangan.Controllers.OrgProfileController;
-import com.example.teambangan.Controllers.SchedulesController;
+import com.example.teambangan.Controllers.OrgSchedulesController;
 import com.example.teambangan.Controllers.ServicesController;
 import com.example.teambangan.Model.OrganizationModel;
 import javafx.beans.property.BooleanProperty;
@@ -55,7 +55,7 @@ public class OrganizationView implements Builder<Region> {
     private Node createDashboard() {
         return GUI.createCenterPane(
                 new ServicesController(model).getView(),
-                new SchedulesController(model).getView());
+                new OrgSchedulesController(model).getView());
     }
 
     private Node volunteers() {

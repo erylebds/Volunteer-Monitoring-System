@@ -12,7 +12,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SchedulesModel {
+public class OrgSchedulesModel {
 
     private Schedule selectedSchedule;
     private final int orgID;
@@ -33,7 +33,7 @@ public class SchedulesModel {
     private final StringProperty location = new SimpleStringProperty("");
     private final StringProperty maxVolunteers = new SimpleStringProperty("");
 
-    public SchedulesModel(int orgID) {
+    public OrgSchedulesModel(int orgID) {
         this.orgID = orgID;
         schedules = FXCollections.observableArrayList(Data.getSchedules(orgID));
         months = FXCollections.observableArrayList();

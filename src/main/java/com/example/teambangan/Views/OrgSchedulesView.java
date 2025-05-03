@@ -1,7 +1,7 @@
 package com.example.teambangan.Views;
 
 import com.example.teambangan.Model.Schedule;
-import com.example.teambangan.Model.SchedulesModel;
+import com.example.teambangan.Model.OrgSchedulesModel;
 import javafx.beans.property.StringProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -15,14 +15,14 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.util.Builder;
 
-public class SchedulesView implements Builder<Region> {
+public class OrgSchedulesView implements Builder<Region> {
 
-    private final SchedulesModel model;
+    private final OrgSchedulesModel model;
     private final Runnable addSchedule;
     private final Runnable updateSchedule;
     private TableView<Schedule> table;
 
-    public SchedulesView(SchedulesModel model, Runnable addSchedule, Runnable updateSchedule) {
+    public OrgSchedulesView(OrgSchedulesModel model, Runnable addSchedule, Runnable updateSchedule) {
         this.model = model;
         this.addSchedule = addSchedule;
         this.updateSchedule = updateSchedule;
@@ -32,7 +32,7 @@ public class SchedulesView implements Builder<Region> {
     public Region build() {
         table = createScheduleTable();
         return GUI.createVBox(10, new Insets(0), Pos.TOP_LEFT,
-                GUI.createSubHeading("Schedules"),
+                GUI.createSubHeading("Available Schedules"),
                 table,
                 createScheduleButtons());
     }
