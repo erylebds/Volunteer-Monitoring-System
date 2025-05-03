@@ -1,5 +1,6 @@
 package com.example.teambangan.Views;
 
+import com.example.teambangan.Controllers.VolProfileController;
 import com.example.teambangan.Model.Data;
 import com.example.teambangan.Model.Schedule;
 import com.example.teambangan.Model.VolunteerModel;
@@ -91,8 +92,7 @@ public class VolunteerView implements Builder<Region> {
     }
 
     private Region volunteerProfile() {
-        // placeholder
-        return new Label("Volunteer Profile");
+        return new VolProfileController(model.getVolunteer()).getView();
     }
 
 }

@@ -1,10 +1,7 @@
 package com.example.teambangan.Views;
 
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.StringProperty;
+import javafx.beans.property.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -17,6 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
@@ -184,6 +182,15 @@ public class GUI {
         Label value = new Label();
         value.textProperty().bind(boundProperty.asString());
         HBox results = new HBox(new Label(label), createSpacer(), value);
+        results.setAlignment(Pos.CENTER);
+        results.setMaxWidth(300);
+        return results;
+    }
+
+    public static Node createBoundLabelRowDate(String label, ObjectProperty<LocalDate> boundProperty) {
+        Label boundLabel = new Label();
+        boundLabel.textProperty().bind(boundProperty.asString());
+        HBox results = new HBox(new Label(label), createSpacer(), boundLabel);
         results.setAlignment(Pos.CENTER);
         results.setMaxWidth(300);
         return results;
