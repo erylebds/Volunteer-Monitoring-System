@@ -237,6 +237,8 @@ public class OrganizationView {
         return communityServicePanel;
     }
 
+    //CHANGE METHOD NAME
+
     public static JPanel createVolunteersPanel() {
         JPanel volunteersPanel = new JPanel(new BorderLayout());
         Color baseColor = Color.decode("#F1CC5C"); // Yellowish color
@@ -249,6 +251,7 @@ public class OrganizationView {
         return volunteersPanel;
     }
 
+//CHANGE METHOD NAME
     public static JPanel createVolunteerLogsPanel() {
         JPanel volunteerLogsPanel = new JPanel(new BorderLayout());
 
