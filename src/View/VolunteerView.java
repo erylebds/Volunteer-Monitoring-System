@@ -98,16 +98,17 @@ public class VolunteerView {
     JPanel communityServicePanel = new JPanel(new BorderLayout());
     communityServicePanel.setBackground(new Color(241, 195, 91));
 
-    // Top bar (title and search)
+    //Panel for Title bar and search bar components
     JPanel topBar = new JPanel(new BorderLayout());
     topBar.setOpaque(false);
 
-    // Title label stays on the left
+    //Set the location of the title bar to the left
     JLabel titleLabel = new JLabel("Community Service");
     titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
     titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
     topBar.add(titleLabel, BorderLayout.WEST);
 
+    //Panel for search bar and search button
     JPanel searchContainer = new JPanel(null); // absolute layout
     searchContainer.setPreferredSize(new Dimension(250, 35));
     searchContainer.setOpaque(false);
@@ -117,7 +118,6 @@ public class VolunteerView {
     searchBar.setBounds(0, 0, 250, 35);
     RoundedBorder.createTextFieldRoundedBorder(searchBar, 15, Color.WHITE, Color.BLACK);
 
-    // Search Button inside the text field (right-aligned)
     JButton searchButton = new JButton("🔍");
     searchButton.setBounds(210, 5, 30, 25);
     searchButton.setMargin(new Insets(0, 0, 0, 0));
@@ -177,7 +177,7 @@ public class VolunteerView {
 
     Font labelFont = new Font("Arial", Font.BOLD, 16);
 
-    // Row 1 - Schedule ID & Phone Number
+    //Schedule ID
     gbc.gridy = 0;
     gbc.gridx = 0;
     JLabel scheduleIdLabel = new JLabel("Schedule ID:");
@@ -189,6 +189,7 @@ public class VolunteerView {
     scheduleIdValue.setFont(labelFont);
     informationPanel.add(scheduleIdValue, gbc);
 
+    //Service ID
     gbc.gridx = 2;
     JLabel serviceIdLabel = new JLabel("Service ID:");
     serviceIdLabel.setFont(labelFont);
@@ -199,7 +200,7 @@ public class VolunteerView {
     serviceIdValue.setFont(labelFont);
     informationPanel.add(serviceIdValue, gbc);
 
-    // Row 2 - Schedule Date & Max Volunteers
+    //Schedule Date
     gbc.gridy = 1;
     gbc.gridx = 0;
     JLabel dateLabel = new JLabel("Schedule Date:");
@@ -211,6 +212,7 @@ public class VolunteerView {
     dateValue.setFont(labelFont);
     informationPanel.add(dateValue, gbc);
 
+    //Max Volunteers
     gbc.gridx = 2;
     JLabel maxLabel = new JLabel("Max Volunteers:");
     maxLabel.setFont(labelFont);
@@ -221,7 +223,7 @@ public class VolunteerView {
     maxValue.setFont(labelFont);
     informationPanel.add(maxValue, gbc);
 
-    // Row 3 - Start Time & End Time
+    //Start Time
     gbc.gridy = 2;
     gbc.gridx = 0;
     JLabel startLabel = new JLabel("Start Time:");
@@ -233,6 +235,7 @@ public class VolunteerView {
     startValue.setFont(labelFont);
     informationPanel.add(startValue, gbc);
 
+    //End Time
     gbc.gridx = 2;
     JLabel endLabel = new JLabel("End Time:");
     endLabel.setFont(labelFont);
@@ -243,7 +246,7 @@ public class VolunteerView {
     endValue.setFont(labelFont);
     informationPanel.add(endValue, gbc);
 
-    // Row 4 - Location
+    //Location
     gbc.gridy = 3;
     gbc.gridx = 0;
     JLabel locationLabel = new JLabel("Location:");
@@ -267,11 +270,11 @@ public class VolunteerView {
     registerButton.setForeground(Color.WHITE);
     registerButton.setBorder(RoundedBorder.createButtonRoundedBorder(registerButton, 10, registerButtonColor));
 
-    // Add to Schedule Panel
+    //Add components to main panel
     schedulePanel.add(informationPanel, BorderLayout.CENTER);
     schedulePanel.add(buttonPanel, BorderLayout.SOUTH);
 
-    // Automatically select the first row and show its schedule
+    //Show schedule information of the first row by default
     if (table.getRowCount() > 0) {
         table.setRowSelectionInterval(0, 0); // select first row
         String firstServiceId = table.getValueAt(0, 0).toString();
@@ -279,7 +282,7 @@ public class VolunteerView {
         updateSchedulePanel(firstSchedule, scheduleIdValue, serviceIdValue, dateValue, maxValue, startValue, endValue, locationValue);
     }
 
-    // Add a table selection listener to update the schedule panel
+    //Update schedule panel when a community service row is selected
     table.getSelectionModel().addListSelectionListener(e -> {
         if (!e.getValueIsAdjusting()) {
             int selectedRow = table.getSelectedRow();
