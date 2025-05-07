@@ -95,219 +95,235 @@ public class VolunteerView {
     }
 
     public static JPanel createCommunityServicePanel() {
-        JPanel communityServicePanel = new JPanel(new BorderLayout());
-        communityServicePanel.setBackground(new Color(241, 195, 91));
+    JPanel communityServicePanel = new JPanel(new BorderLayout());
+    communityServicePanel.setBackground(new Color(241, 195, 91));
 
-        // Top bar (title and search)
-        JPanel topBar = new JPanel(new BorderLayout());
-        topBar.setOpaque(false);
+    // Top bar (title and search)
+    JPanel topBar = new JPanel(new BorderLayout());
+    topBar.setOpaque(false);
 
-        // Title label stays on the left
-        JLabel titleLabel = new JLabel("Community Service");
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
-        topBar.add(titleLabel, BorderLayout.WEST);
+    // Title label stays on the left
+    JLabel titleLabel = new JLabel("Community Service");
+    titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
+    titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
+    topBar.add(titleLabel, BorderLayout.WEST);
 
-        JPanel searchContainer = new JPanel(null); // absolute layout
-        searchContainer.setPreferredSize(new Dimension(250, 35));
-        searchContainer.setOpaque(false);
+    JPanel searchContainer = new JPanel(null); // absolute layout
+    searchContainer.setPreferredSize(new Dimension(250, 35));
+    searchContainer.setOpaque(false);
 
-        // Search TextField
-        JTextField searchBar = new JTextField();
-        searchBar.setBounds(0, 0, 250, 35);
-        RoundedBorder.createTextFieldRoundedBorder(searchBar, 15, Color.WHITE, Color.BLACK);
+    // Search TextField
+    JTextField searchBar = new JTextField();
+    searchBar.setBounds(0, 0, 250, 35);
+    RoundedBorder.createTextFieldRoundedBorder(searchBar, 15, Color.WHITE, Color.BLACK);
 
-        // Search Button inside the text field (right-aligned)
-        JButton searchButton = new JButton("🔍");
-        searchButton.setBounds(210, 5, 30, 25);
-        searchButton.setMargin(new Insets(0, 0, 0, 0));
-        searchButton.setForeground(Color.WHITE);
-        searchButton.setBorder(null);
-        searchButton.setContentAreaFilled(false);
-        searchButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
+    // Search Button inside the text field (right-aligned)
+    JButton searchButton = new JButton("🔍");
+    searchButton.setBounds(210, 5, 30, 25);
+    searchButton.setMargin(new Insets(0, 0, 0, 0));
+    searchButton.setForeground(Color.WHITE);
+    searchButton.setBorder(null);
+    searchButton.setContentAreaFilled(false);
+    searchButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-        // Add components to search container
-        searchContainer.add(searchBar);
-        searchContainer.add(searchButton);
+    // Add components to search container
+    searchContainer.add(searchBar);
+    searchContainer.add(searchButton);
 
-        // Wrap right side of top bar with proper alignment
-        JPanel rightTopBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 5));
-        rightTopBar.setOpaque(false);
-        rightTopBar.add(searchContainer);
+    // Wrap right side of top bar with proper alignment
+    JPanel rightTopBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 5));
+    rightTopBar.setOpaque(false);
+    rightTopBar.add(searchContainer);
 
-        topBar.add(rightTopBar, BorderLayout.EAST);
+    topBar.add(rightTopBar, BorderLayout.EAST);
 
-        // Table - Setting up a DefaultTableModel
-        String[] columnNames = {"Service ID", "Service Name", "Service Type", "Description"};
-        DefaultTableModel model = new DefaultTableModel(new Object[0][4], columnNames); // Default model with no data initially
-        JTable table = new JTable(model);
-        table.setRowHeight(30);
-        table.setFont(new Font("Arial", Font.PLAIN, 14));
-        table.setFillsViewportHeight(true);
+    //Community Service Table
+    String[] columnNames = {"Service ID", "Service Name", "Service Type", "Description"};
+    DefaultTableModel model = new DefaultTableModel(new Object[0][4], columnNames); // Default model with no data initially
+    JTable table = new JTable(model);
+    table.setRowHeight(30);
+    table.setFont(new Font("Arial", Font.PLAIN, 14));
+    table.setFillsViewportHeight(true);
 
-        // Alternating row colors
-        table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
-            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
-                                                           boolean hasFocus, int row, int column) {
-                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
-                return c;
-            }
-        });
-
-        JScrollPane tableScrollPane = new JScrollPane(table);
-        table.setPreferredScrollableViewportSize(new Dimension(800, 250));
-        tableScrollPane.setBorder(BorderFactory.createEmptyBorder());
-
-        // Populate the table with data from the controller
-        VolunteerController.populateCommunityService(table);
-
-        // Schedule Panel for Community Service
-        JPanel schedulePanel = new JPanel(new BorderLayout());
-        schedulePanel.setOpaque(false);
-        schedulePanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
-
-        // Information Panel (LEFT)
-        JPanel informationPanel = new JPanel(new GridBagLayout());
-        informationPanel.setOpaque(false);
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.anchor = GridBagConstraints.WEST;
-        gbc.insets = new Insets(10, 10, 10, 20); // spacing
-        gbc.weightx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-
-        Font labelFont = new Font("Arial", Font.BOLD, 16); // larger font
-
-        // Row 1 - Schedule ID & Phone Number
-        gbc.gridy = 0;
-        gbc.gridx = 0;
-        JLabel scheduleIdLabel = new JLabel("Schedule ID:");
-        scheduleIdLabel.setFont(labelFont);
-        informationPanel.add(scheduleIdLabel, gbc);
-
-        gbc.gridx = 1;
-        JLabel scheduleIdValue = new JLabel("1234");
-        scheduleIdValue.setFont(labelFont);
-        informationPanel.add(scheduleIdValue, gbc);
-
-        gbc.gridx = 2;
-        JLabel serviceIdLabel = new JLabel("Service ID:");
-        serviceIdLabel.setFont(labelFont);
-        informationPanel.add(serviceIdLabel, gbc);
-
-        gbc.gridx = 3;
-        JLabel serviceIdValue = new JLabel("1234");
-        serviceIdValue.setFont(labelFont);
-        informationPanel.add(serviceIdValue, gbc);
-
-        // Row 2 - Schedule Date & Max Volunteers
-        gbc.gridy = 1;
-        gbc.gridx = 0;
-        JLabel dateLabel = new JLabel("Schedule Date:");
-        dateLabel.setFont(labelFont);
-        informationPanel.add(dateLabel, gbc);
-
-        gbc.gridx = 1;
-        JLabel dateValue = new JLabel("April 20, 2025");
-        dateValue.setFont(labelFont);
-        informationPanel.add(dateValue, gbc);
-
-        gbc.gridx = 2;
-        JLabel maxLabel = new JLabel("Max Volunteers:");
-        maxLabel.setFont(labelFont);
-        informationPanel.add(maxLabel, gbc);
-
-        gbc.gridx = 3;
-        JLabel maxValue = new JLabel("5");
-        maxValue.setFont(labelFont);
-        informationPanel.add(maxValue, gbc);
-
-        // Row 3 - Start Time & End Time
-        gbc.gridy = 2;
-        gbc.gridx = 0;
-        JLabel startLabel = new JLabel("Start Time:");
-        startLabel.setFont(labelFont);
-        informationPanel.add(startLabel, gbc);
-
-        gbc.gridx = 1;
-        JLabel startValue = new JLabel("1:00 AM");
-        startValue.setFont(labelFont);
-        informationPanel.add(startValue, gbc);
-
-        gbc.gridx = 2;
-        JLabel endLabel = new JLabel("End Time:");
-        endLabel.setFont(labelFont);
-        informationPanel.add(endLabel, gbc);
-
-        gbc.gridx = 3;
-        JLabel endValue = new JLabel("3:00 AM");
-        endValue.setFont(labelFont);
-        informationPanel.add(endValue, gbc);
-
-        // Row 4 - Location
-        gbc.gridy = 3;
-        gbc.gridx = 0;
-        JLabel locationLabel = new JLabel("Location:");
-        locationLabel.setFont(labelFont);
-        informationPanel.add(locationLabel, gbc);
-
-        gbc.gridx = 1;
-        JLabel locationValue = new JLabel("Baguio");
-        locationValue.setFont(labelFont);
-        informationPanel.add(locationValue, gbc);
-
-        // Register Button Panel (BOTTOM)
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setOpaque(false);
-        JButton registerButton = new JButton("Register");
-        registerButton.setFont(new Font("Arial", Font.BOLD, 16));
-        buttonPanel.add(registerButton);
-
-        // Add to Schedule Panel
-        schedulePanel.add(informationPanel, BorderLayout.CENTER);
-        schedulePanel.add(buttonPanel, BorderLayout.SOUTH);
-
-// Automatically select the first row and show its schedule
-        if (table.getRowCount() > 0) {
-            table.setRowSelectionInterval(0, 0); // select first row
-            String firstServiceId = table.getValueAt(0, 0).toString();
-            Schedule firstSchedule = VolunteerController.getScheduleForService(firstServiceId);
-            updateSchedulePanel(firstSchedule, scheduleIdValue, serviceIdValue, dateValue, maxValue, startValue, endValue, locationValue);
+    //Set color of cells
+    table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                                                       boolean hasFocus, int row, int column) {
+            Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+            c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
+            return c;
         }
+    });
 
+    JScrollPane tableScrollPane = new JScrollPane(table);
+    table.setPreferredScrollableViewportSize(new Dimension(800, 250));
+    tableScrollPane.setBorder(BorderFactory.createEmptyBorder());
 
-        // Add a table selection listener to update the schedule panel
-        table.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) {
-                int selectedRow = table.getSelectedRow();
-                if (selectedRow != -1) {
-                    // Retrieve the selected community service ID
-                    String serviceId = table.getValueAt(selectedRow, 0).toString();
+    VolunteerController.populateCommunityService(table); // Populate the community service table
 
-                    // Fetch the schedule information from the controller based on the selected service ID
-                    Schedule schedule = VolunteerController.getScheduleForService(serviceId);
+    //Schedule Panel for Community Service
+    JPanel schedulePanel = new JPanel(new BorderLayout());
+    schedulePanel.setOpaque(false);
+    schedulePanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
 
-                    // Update the schedule panel
-                    updateSchedulePanel(schedule, scheduleIdValue, serviceIdValue, dateValue, maxValue, startValue, endValue, locationValue);
-                }
-            }
-        });
+    //Schedule Information Panel
+    JPanel informationPanel = new JPanel(new GridBagLayout());
+    informationPanel.setOpaque(false);
+    GridBagConstraints gbc = new GridBagConstraints();
+    gbc.anchor = GridBagConstraints.WEST;
+    gbc.insets = new Insets(10, 10, 10, 20);
+    gbc.weightx = 1;
+    gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Combine topBar and table
-        JPanel topSection = new JPanel();
-        topSection.setLayout(new BoxLayout(topSection, BoxLayout.Y_AXIS));
-        topSection.setOpaque(false);
-        topSection.add(topBar);
-        topSection.add(Box.createVerticalStrut(10));
-        topSection.add(tableScrollPane);
-        topSection.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+    Font labelFont = new Font("Arial", Font.BOLD, 16);
 
-        // Add everything to main panel
-        communityServicePanel.add(topSection, BorderLayout.NORTH);
-        communityServicePanel.add(schedulePanel, BorderLayout.CENTER);
+    // Row 1 - Schedule ID & Phone Number
+    gbc.gridy = 0;
+    gbc.gridx = 0;
+    JLabel scheduleIdLabel = new JLabel("Schedule ID:");
+    scheduleIdLabel.setFont(labelFont);
+    informationPanel.add(scheduleIdLabel, gbc);
 
-        return communityServicePanel;
+    gbc.gridx = 1;
+    JLabel scheduleIdValue = new JLabel("1234");
+    scheduleIdValue.setFont(labelFont);
+    informationPanel.add(scheduleIdValue, gbc);
+
+    gbc.gridx = 2;
+    JLabel serviceIdLabel = new JLabel("Service ID:");
+    serviceIdLabel.setFont(labelFont);
+    informationPanel.add(serviceIdLabel, gbc);
+
+    gbc.gridx = 3;
+    JLabel serviceIdValue = new JLabel("1234");
+    serviceIdValue.setFont(labelFont);
+    informationPanel.add(serviceIdValue, gbc);
+
+    // Row 2 - Schedule Date & Max Volunteers
+    gbc.gridy = 1;
+    gbc.gridx = 0;
+    JLabel dateLabel = new JLabel("Schedule Date:");
+    dateLabel.setFont(labelFont);
+    informationPanel.add(dateLabel, gbc);
+
+    gbc.gridx = 1;
+    JLabel dateValue = new JLabel("April 20, 2025");
+    dateValue.setFont(labelFont);
+    informationPanel.add(dateValue, gbc);
+
+    gbc.gridx = 2;
+    JLabel maxLabel = new JLabel("Max Volunteers:");
+    maxLabel.setFont(labelFont);
+    informationPanel.add(maxLabel, gbc);
+
+    gbc.gridx = 3;
+    JLabel maxValue = new JLabel("5");
+    maxValue.setFont(labelFont);
+    informationPanel.add(maxValue, gbc);
+
+    // Row 3 - Start Time & End Time
+    gbc.gridy = 2;
+    gbc.gridx = 0;
+    JLabel startLabel = new JLabel("Start Time:");
+    startLabel.setFont(labelFont);
+    informationPanel.add(startLabel, gbc);
+
+    gbc.gridx = 1;
+    JLabel startValue = new JLabel("1:00 AM");
+    startValue.setFont(labelFont);
+    informationPanel.add(startValue, gbc);
+
+    gbc.gridx = 2;
+    JLabel endLabel = new JLabel("End Time:");
+    endLabel.setFont(labelFont);
+    informationPanel.add(endLabel, gbc);
+
+    gbc.gridx = 3;
+    JLabel endValue = new JLabel("3:00 AM");
+    endValue.setFont(labelFont);
+    informationPanel.add(endValue, gbc);
+
+    // Row 4 - Location
+    gbc.gridy = 3;
+    gbc.gridx = 0;
+    JLabel locationLabel = new JLabel("Location:");
+    locationLabel.setFont(labelFont);
+    informationPanel.add(locationLabel, gbc);
+
+    gbc.gridx = 1;
+    JLabel locationValue = new JLabel("Baguio");
+    locationValue.setFont(labelFont);
+    informationPanel.add(locationValue, gbc);
+
+    // Register Button Panel
+    JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+    buttonPanel.setOpaque(false);
+    JButton registerButton = new JButton("Register");
+    registerButton.setFont(new Font("Arial", Font.BOLD, 16));
+    buttonPanel.add(registerButton);
+
+    //Button Customization
+    Color registerButtonColor = new Color(102, 153, 204);
+    registerButton.setForeground(Color.WHITE);
+    registerButton.setBorder(RoundedBorder.createButtonRoundedBorder(registerButton, 10, registerButtonColor));
+
+    // Add to Schedule Panel
+    schedulePanel.add(informationPanel, BorderLayout.CENTER);
+    schedulePanel.add(buttonPanel, BorderLayout.SOUTH);
+
+    // Automatically select the first row and show its schedule
+    if (table.getRowCount() > 0) {
+        table.setRowSelectionInterval(0, 0); // select first row
+        String firstServiceId = table.getValueAt(0, 0).toString();
+        Schedule firstSchedule = VolunteerController.getScheduleForService(firstServiceId);
+        updateSchedulePanel(firstSchedule, scheduleIdValue, serviceIdValue, dateValue, maxValue, startValue, endValue, locationValue);
     }
+
+    // Add a table selection listener to update the schedule panel
+    table.getSelectionModel().addListSelectionListener(e -> {
+        if (!e.getValueIsAdjusting()) {
+            int selectedRow = table.getSelectedRow();
+            if (selectedRow != -1) {
+                // Retrieve the selected community service ID
+                String serviceId = table.getValueAt(selectedRow, 0).toString();
+
+                // Fetch the schedule information from the controller based on the selected service ID
+                Schedule schedule = VolunteerController.getScheduleForService(serviceId);
+
+                //Updates the schedule panel upon clicking a community service in the table row
+                updateSchedulePanel(schedule, scheduleIdValue, serviceIdValue, dateValue, maxValue, startValue, endValue, locationValue);
+            }
+        }
+    });
+
+    //REGISTER TO COMMUNITY SERVICE BUTTON FUNCTION
+    registerButton.addActionListener((ActionEvent e) -> {
+        int scheduleId = Integer.parseInt(scheduleIdValue.getText());
+
+        boolean success = VolunteerController.registerToCommunityService(scheduleId);
+
+        if (success) {
+            JOptionPane.showMessageDialog(communityServicePanel, "Registration Successful!");
+        } else {
+            JOptionPane.showMessageDialog(communityServicePanel, "Registration Failed. Please try again.");
+        }
+    });
+
+    //Add table to the top bar to ensure sections in panel
+    JPanel topSection = new JPanel();
+    topSection.setLayout(new BoxLayout(topSection, BoxLayout.Y_AXIS));
+    topSection.setOpaque(false);
+    topSection.add(topBar);
+    topSection.add(Box.createVerticalStrut(10));
+    topSection.add(tableScrollPane);
+    topSection.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+
+    //Add components to the main panel
+    communityServicePanel.add(topSection, BorderLayout.NORTH);
+    communityServicePanel.add(schedulePanel, BorderLayout.CENTER);
+
+    return communityServicePanel;
+}
 
     private static JPanel createParticipationPanel() {
         JPanel participationPanel = new JPanel(new BorderLayout());
