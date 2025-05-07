@@ -90,6 +90,34 @@ public class VolunteerController {
         locationLabel.setText(schedule.getLocation());
     }
 
+    public static boolean registerToCommunityService(int scheduleId) {
+    Volunteer volunteer = Session.getLoggedInVolunteer();
+
+    if (volunteer == null) {
+        System.out.println("Login as volunteer");
+        return false;
+    }
+
+    int volunteerId = volunteer.getId();
+    String query = "INSERT INTO volunteer_participation (volunteer_id, schedule_id, confirmation_status, role) VALUES (?, ?, ?, ?)";
+
+    try (Connection conn = DatabaseConnection.connect();
+         PreparedStatement stmt = conn.prepareStatement(query)) {
+
+        stmt.setInt(1, volunteerId);
+        stmt.setInt(2, scheduleId);
+        stmt.setString(3, "Pending");
+        stmt.setString(4, "Attendee");
+
+        int rowsInserted = stmt.executeUpdate();
+        return rowsInserted > 0;
+
+    } catch (SQLException e) {
+        System.out.println("Register error: " + e.getMessage());
+        return false;
+    }
+}
+
     public static boolean updateVolunteerProfile(Volunteer volunteer) {
         String query = "UPDATE volunteer SET password = ?, first_name = ?, last_name = ?, phone_number = ? WHERE volunteer_id = ?";
 
