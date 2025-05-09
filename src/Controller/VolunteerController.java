@@ -1,5 +1,6 @@
 package Controller;
 
+import Model.CommunityService;
 import Model.Schedule;
 import Model.Session;
 import Model.Volunteer;
@@ -8,6 +9,8 @@ import View.Volunteer.VolunteerRefreshTable;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class VolunteerController {
     public static void populateCommunityService(JTable table) {
@@ -222,7 +225,9 @@ SELECT
 FROM community_service cs
 JOIN schedule s ON cs.service_id = s.service_id
 JOIN volunteer_participation vp ON s.schedule_id = vp.schedule_id
-LEFT JOIN volunteer_hours vh ON vp.participation_id = vh.participation_id
+LEFT JOIN volunteer_hours vh 
+    ON vp.volunteer_id = vh.volunteer_id 
+    AND vp.schedule_id = vh.schedule_id
 WHERE vp.volunteer_id = ?
 """;
 
@@ -352,5 +357,32 @@ WHERE vp.volunteer_id = ?
         serviceTypeLabel.setText(serviceType);
         locationLabel.setText(location);
         roleLabel.setText(role);
+    }
+
+    // Method to search for community services based on the search text
+    public static List<CommunityService> searchCommunityServices(String searchText) {
+        List<CommunityService> services = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.connect()) {
+            String query = "SELECT * FROM community_services WHERE name LIKE ? OR description LIKE ?";
+            try (PreparedStatement stmt = conn.prepareStatement(query)) {
+                String searchPattern = "%" + searchText + "%";
+                stmt.setString(1, searchPattern);
+                stmt.setString(2, searchPattern);
+                ResultSet rs = stmt.executeQuery();
+
+                while (rs.next()) {
+                    CommunityService service = new CommunityService(
+                            rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getString("type"),
+                            rs.getString("description")
+                    );
+                    services.add(service);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return services;
     }
 }

@@ -8,7 +8,7 @@ public class CommunityService {
     private String description;
     private String category;
 
-    public CommunityService(int serviceID, int orgID, String name, String type, String description, String category) {
+    public CommunityService(int serviceID, String name, String type, String description) {
         this.serviceID = serviceID;
         this.orgID = orgID;
         this.name = name;

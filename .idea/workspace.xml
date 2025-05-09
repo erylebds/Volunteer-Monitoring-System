@@ -4,36 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="Volunteer done. Project File upload.">
-      <change afterPath="$PROJECT_DIR$/src/Controller/OrganizationController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/Model/VolunteerParticipation.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationRefreshTable.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationServiceTabWindows.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationVolunteersTabWindows.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" afterDir="false" />
+    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="ORGANIZATION FUNCTIONS AND VIEW DONE">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/JavaVM.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/JavaVM.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/CommunityService.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Model/CommunityService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/Schedule.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Model/Schedule.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/Session.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Model/Session.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/OrganizationView.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RegisterView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/RegisterView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/VolunteerView$1.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/VolunteerView.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/VolunteerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/VolunteerController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Model/CommunityService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Model/CommunityService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Model/Schedule.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Model/Schedule.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Model/Session.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Model/Session.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/LoginView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/LoginView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/OrganizationView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/RegisterView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/RegisterView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/volunteer.sql" beforeDir="false" afterPath="$PROJECT_DIR$/volunteer.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -151,7 +130,7 @@
       <workItem from="1746543309669" duration="18000" />
       <workItem from="1746626992916" duration="7758000" />
       <workItem from="1746712086388" duration="14392000" />
-      <workItem from="1746799355175" duration="3313000" />
+      <workItem from="1746799355175" duration="9935000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />
@@ -161,7 +140,15 @@
       <option name="project" value="LOCAL" />
       <updated>1745843936598</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="ORGANIZATION FUNCTIONS AND VIEW DONE">
+      <option name="closed" value="true" />
+      <created>1746802811398</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1746802811398</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -180,6 +167,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Volunteer done. Project File upload." />
-    <option name="LAST_COMMIT_MESSAGE" value="Volunteer done. Project File upload." />
+    <MESSAGE value="ORGANIZATION FUNCTIONS AND VIEW DONE" />
+    <option name="LAST_COMMIT_MESSAGE" value="ORGANIZATION FUNCTIONS AND VIEW DONE" />
   </component>
 </project>

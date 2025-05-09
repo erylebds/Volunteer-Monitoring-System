@@ -13,6 +13,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.List;
 
 import static Controller.VolunteerController.updateInformationPanel;
 import static Controller.VolunteerController.updateSchedulePanel;
@@ -130,10 +131,6 @@ public class VolunteerView {
     searchButton.setContentAreaFilled(false);
     searchButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-    // Add components to search container
-    searchContainer.add(searchBar);
-    searchContainer.add(searchButton);
-
     // Wrap right side of top bar with proper alignment
     JPanel rightTopBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 5));
     rightTopBar.setOpaque(false);
@@ -164,6 +161,27 @@ public class VolunteerView {
     tableScrollPane.setBorder(BorderFactory.createEmptyBorder());
 
     VolunteerController.populateCommunityService(table); // Populate the community service table
+
+        searchButton.addActionListener(e -> {
+            String searchText = searchBar.getText().trim();
+
+            model.setRowCount(0);
+
+            // Fetch the matching services
+            List<CommunityService> services = VolunteerController.searchCommunityServices(searchText);
+            for (CommunityService service : services) {
+                model.addRow(new Object[]{
+                        service.getServiceID(),
+                        service.getName(),
+                        service.getType(),
+                        service.getDescription()
+                });
+            }
+        });
+
+        // Add components to search container
+        searchContainer.add(searchBar);
+        searchContainer.add(searchButton);
 
     //Schedule Panel for Community Service
     JPanel schedulePanel = new JPanel(new BorderLayout());
