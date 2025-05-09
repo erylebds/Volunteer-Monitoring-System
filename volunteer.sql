@@ -209,3 +209,19 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2025-05-09  0:17:28
+
+-- Community Service stored procedure
+CREATE PROCEDURE `GetAllCommunityServices`()
+BEGIN
+    SELECT * FROM volunteer.community_service;
+END
+-- Organization stored procedure
+CREATE PROCEDURE `GetAllOrganization`()
+BEGIN
+	SELECT * FROM volunteer.organization;
+END
+-- Volunteer stored procedure
+CREATE PROCEDURE `GetAllVolunteer`()
+BEGIN
+	SELECT * FROM volunteer.volunteer;
+END
