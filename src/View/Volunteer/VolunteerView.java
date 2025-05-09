@@ -113,31 +113,6 @@ public class VolunteerView {
     titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
     topBar.add(titleLabel, BorderLayout.WEST);
 
-    //Panel for search bar and search button
-    JPanel searchContainer = new JPanel(null); // absolute layout
-    searchContainer.setPreferredSize(new Dimension(250, 35));
-    searchContainer.setOpaque(false);
-
-    // Search TextField
-    JTextField searchBar = new JTextField();
-    searchBar.setBounds(0, 0, 250, 35);
-    RoundedBorder.createTextFieldRoundedBorder(searchBar, 15, Color.WHITE, Color.BLACK);
-
-    JButton searchButton = new JButton("🔍");
-    searchButton.setBounds(210, 5, 30, 25);
-    searchButton.setMargin(new Insets(0, 0, 0, 0));
-    searchButton.setForeground(Color.WHITE);
-    searchButton.setBorder(null);
-    searchButton.setContentAreaFilled(false);
-    searchButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-    // Wrap right side of top bar with proper alignment
-    JPanel rightTopBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 5));
-    rightTopBar.setOpaque(false);
-    rightTopBar.add(searchContainer);
-
-    topBar.add(rightTopBar, BorderLayout.EAST);
-
     //Community Service Table
     String[] columnNames = {"Service ID", "Service Name", "Service Type", "Description"};
     DefaultTableModel model = new DefaultTableModel(new Object[0][4], columnNames); // Default model with no data initially
@@ -161,27 +136,6 @@ public class VolunteerView {
     tableScrollPane.setBorder(BorderFactory.createEmptyBorder());
 
     VolunteerController.populateCommunityService(table); // Populate the community service table
-
-        searchButton.addActionListener(e -> {
-            String searchText = searchBar.getText().trim();
-
-            model.setRowCount(0);
-
-            // Fetch the matching services
-            List<CommunityService> services = VolunteerController.searchCommunityServices(searchText);
-            for (CommunityService service : services) {
-                model.addRow(new Object[]{
-                        service.getServiceID(),
-                        service.getName(),
-                        service.getType(),
-                        service.getDescription()
-                });
-            }
-        });
-
-        // Add components to search container
-        searchContainer.add(searchBar);
-        searchContainer.add(searchButton);
 
     //Schedule Panel for Community Service
     JPanel schedulePanel = new JPanel(new BorderLayout());
@@ -363,35 +317,6 @@ public class VolunteerView {
         titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
         topBar.add(titleLabel, BorderLayout.WEST);
-
-        //Panel for search bar and search button
-        JPanel searchContainer = new JPanel(null); // absolute layout
-        searchContainer.setPreferredSize(new Dimension(250, 35));
-        searchContainer.setOpaque(false);
-
-        // Search TextField
-        JTextField searchBar = new JTextField();
-        searchBar.setBounds(0, 0, 250, 35);
-        RoundedBorder.createTextFieldRoundedBorder(searchBar, 15, Color.WHITE, Color.BLACK);
-
-        JButton searchButton = new JButton("🔍");
-        searchButton.setBounds(210, 5, 30, 25);
-        searchButton.setMargin(new Insets(0, 0, 0, 0));
-        searchButton.setForeground(Color.WHITE);
-        searchButton.setBorder(null);
-        searchButton.setContentAreaFilled(false);
-        searchButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-
-        // Add components to search container
-        searchContainer.add(searchBar);
-        searchContainer.add(searchButton);
-
-        // Wrap right side of top bar with proper alignment
-        JPanel rightTopBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 5));
-        rightTopBar.setOpaque(false);
-        rightTopBar.add(searchContainer);
-
-        topBar.add(rightTopBar, BorderLayout.EAST);
 
         //Community Service Table
         String[] columnNames = {"Service Name", "Confirmation Status", "Date Logged", "Hours Logged"};

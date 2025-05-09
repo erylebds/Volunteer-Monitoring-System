@@ -358,31 +358,4 @@ WHERE vp.volunteer_id = ?
         locationLabel.setText(location);
         roleLabel.setText(role);
     }
-
-    // Method to search for community services based on the search text
-    public static List<CommunityService> searchCommunityServices(String searchText) {
-        List<CommunityService> services = new ArrayList<>();
-        try (Connection conn = DatabaseConnection.connect()) {
-            String query = "SELECT * FROM community_services WHERE name LIKE ? OR description LIKE ?";
-            try (PreparedStatement stmt = conn.prepareStatement(query)) {
-                String searchPattern = "%" + searchText + "%";
-                stmt.setString(1, searchPattern);
-                stmt.setString(2, searchPattern);
-                ResultSet rs = stmt.executeQuery();
-
-                while (rs.next()) {
-                    CommunityService service = new CommunityService(
-                            rs.getInt("id"),
-                            rs.getString("name"),
-                            rs.getString("type"),
-                            rs.getString("description")
-                    );
-                    services.add(service);
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return services;
-    }
 }
