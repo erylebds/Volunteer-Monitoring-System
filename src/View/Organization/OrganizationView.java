@@ -1,13 +1,21 @@
-package View;
+package View.Organization;
 
+import Controller.OrganizationController;
 import Controller.VolunteerController;
 import Model.Organization;
 import Model.Session;
 import Model.Volunteer;
+import Model.VolunteerParticipation;
+import View.LoginView;
+import View.RoundedBorder;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 
 public class OrganizationView {
     public static void organizationView() {
@@ -287,12 +295,143 @@ public class OrganizationView {
 
     public static JPanel createVolunteersPanel() {
         JPanel volunteersPanel = new JPanel(new BorderLayout());
-        Color baseColor = Color.decode("#F1CC5C"); // Yellowish color
-        volunteersPanel.setBackground(baseColor);
+        volunteersPanel.setBackground(new Color(241, 195, 91));
 
-        JLabel label = new JLabel("Volunteer Participation");
-        label.setFont(new Font("Arial", Font.BOLD, 16));
-        volunteersPanel.add(label, BorderLayout.CENTER);
+        // Community Service Section
+        JPanel registeredVolunteersContainer = new JPanel(new BorderLayout(10, 10));
+        registeredVolunteersContainer.setOpaque(false);
+
+        //Community Service Title
+        JLabel titleLabel = new JLabel("Registered Volunteers");
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
+        registeredVolunteersContainer.add(titleLabel, BorderLayout.NORTH);
+
+        //Community Service Table
+        String[] registeredVolunteersColumns = {"Volunteer ID", "First Name", "Last Name", "Email", "Phone Number", "Status", "Date Joined"};
+        DefaultTableModel registeredVolunteersModel = new DefaultTableModel(new Object[0][7], registeredVolunteersColumns);
+        JTable registeredVolunteersTable = new JTable(registeredVolunteersModel);
+        registeredVolunteersTable.setRowHeight(30);
+        registeredVolunteersTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        JScrollPane registeredVolunteersScrollPane = new JScrollPane(registeredVolunteersTable);
+        registeredVolunteersScrollPane.setPreferredSize(new Dimension(600, 250));
+
+        OrganizationController.populateRegisteredVolunteersTable(registeredVolunteersTable);
+
+        registeredVolunteersContainer.add(registeredVolunteersScrollPane, BorderLayout.CENTER); //Location of community service panel
+
+        //Set color of cells
+        registeredVolunteersTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                                                           boolean hasFocus, int row, int column) {
+                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
+                return c;
+            }
+        });
+
+        //Registered Volunteers Button Panel
+        JPanel registeredVolunteersButtonPanel = new JPanel();
+        registeredVolunteersButtonPanel.setLayout(new BoxLayout(registeredVolunteersButtonPanel, BoxLayout.Y_AXIS));
+        String[] registeredVolunteersButtons = {"Active", "Inactive"};
+        for (String btnText : registeredVolunteersButtons) {
+            JButton button = new JButton(btnText);
+            button.setAlignmentX(Component.CENTER_ALIGNMENT);
+            button.setMaximumSize(new Dimension(150, 40));
+            registeredVolunteersButtonPanel.add(button);
+            registeredVolunteersButtonPanel.add(Box.createVerticalStrut(10));
+            registeredVolunteersButtonPanel.setOpaque(false);
+
+            Color buttonColor = new Color(102, 153, 204);
+            button.setForeground(Color.WHITE); //Text color
+
+
+            //Make button corners rounded
+            button.setBorder(RoundedBorder.createButtonRoundedBorder(button, 10, buttonColor));
+
+            //BUTTON FUNCTIONS
+            button.addActionListener((ActionEvent e) -> {
+                switch (btnText) {
+                    case "Active":
+                        OrganizationController.updateRegisteredVolunteerStatus(registeredVolunteersTable, true);
+                        break;
+
+                    case "Inactive":
+                        OrganizationController.updateRegisteredVolunteerStatus(registeredVolunteersTable, false);
+                        break;
+                }
+            });
+        }
+
+        registeredVolunteersContainer.add(registeredVolunteersButtonPanel, BorderLayout.EAST);
+
+        //Participation Requests Section
+        JPanel requestsContainer = new JPanel(new BorderLayout(10, 10));
+        requestsContainer.setOpaque(false);
+
+        //Schedule Label
+        JLabel requestsLabel = new JLabel("Volunteer Participation Requests");
+        requestsLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        requestsLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
+        requestsContainer.add(requestsLabel, BorderLayout.NORTH);
+
+        //Schedule Table
+        String[] requestsColumns = {"Volunteer ID", "Service ID", "Schedule ID", "Confirmation Status", "Role"};
+        DefaultTableModel requestsModel = new DefaultTableModel(new Object[0][5], requestsColumns);
+        JTable requestsTable = new JTable(requestsModel);
+        requestsTable.setRowHeight(30);
+        requestsTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        JScrollPane requestsScrollPane = new JScrollPane(requestsTable);
+        requestsScrollPane.setPreferredSize(new Dimension(600, 250));
+
+        OrganizationController.populateVolunteerParticipationRequestsTable(requestsTable);
+        requestsContainer.add(requestsScrollPane, BorderLayout.CENTER);
+
+        //Set color of cells
+        requestsTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                                                           boolean hasFocus, int row, int column) {
+                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
+                return c;
+            }
+        });
+
+        //Schedule Button Panel
+        JPanel requestsButtonPanel = new JPanel();
+        requestsButtonPanel.setLayout(new BoxLayout(requestsButtonPanel, BoxLayout.Y_AXIS));
+        String[] requestsButtons = {"Confirm"};
+        for (String btnText : requestsButtons) {
+            JButton button = new JButton(btnText);
+            button.setAlignmentX(Component.CENTER_ALIGNMENT);
+            button.setMaximumSize(new Dimension(150, 40));
+            requestsButtonPanel.add(button);
+            requestsButtonPanel.add(Box.createVerticalStrut(10));
+            requestsButtonPanel.setOpaque(false);
+
+            // Button Customization
+            Color buttonColor = new Color(102, 153, 204);
+            button.setForeground(Color.WHITE); //Text color
+
+
+            //Make button corners rounded
+            button.setBorder(RoundedBorder.createButtonRoundedBorder(button, 10, buttonColor));
+
+            button.addActionListener((ActionEvent e) -> {
+                OrganizationController.updateVolunteerParticipationRequestsStatus(requestsTable);
+            });
+        }
+        requestsContainer.add(requestsButtonPanel, BorderLayout.EAST);
+
+        // Main Panel Layout
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new GridLayout(2, 1, 20, 20));
+        mainPanel.setOpaque(false);
+        mainPanel.add(registeredVolunteersContainer);
+        mainPanel.add(requestsContainer);
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        volunteersPanel.add(mainPanel, BorderLayout.CENTER);
 
         return volunteersPanel;
     }
@@ -301,7 +440,7 @@ public class OrganizationView {
         JPanel volunteerLogsPanel = new JPanel(new BorderLayout());
         volunteerLogsPanel.setBackground(new Color(241, 195, 91));
 
-        / Main Panel to hold both tables
+        // Main Panel to hold both tables
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new GridLayout(2, 1, 20, 20));
         mainPanel.setOpaque(false);
@@ -332,7 +471,7 @@ public class OrganizationView {
         // Set alternating row colors
         volunteerParticipationTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
-                                                       boolean hasFocus, int row, int column) {
+                                                           boolean hasFocus, int row, int column) {
                 Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
                 c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
                 return c;
@@ -364,7 +503,7 @@ public class OrganizationView {
         // Set alternating row colors
         hourLogsTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
-                                                       boolean hasFocus, int row, int column) {
+                                                           boolean hasFocus, int row, int column) {
                 Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
                 c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
                 return c;
