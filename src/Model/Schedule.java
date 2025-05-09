@@ -19,6 +19,8 @@ public class Schedule {
         this.location = location;
     }
 
+    public Schedule() {}
+
     public int getScheduleId() {
         return schedule_id;
     }

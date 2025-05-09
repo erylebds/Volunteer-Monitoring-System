@@ -42,7 +42,7 @@ CREATE TABLE `community_service` (
 
 LOCK TABLES `community_service` WRITE;
 /*!40000 ALTER TABLE `community_service` DISABLE KEYS */;
-INSERT INTO `community_service` VALUES (1,1,'City Beneath the Stars','Meal Distribution','Providing meals to the homeless in the city center.','Disaster Response'),(2,2,'Read to Rise','Educational Program','Offering free literacy programs for children and adults.','Education'),(3,3,'Roots for Tomorrow','Environmental Action','Planting trees in urban areas to improve air quality.','Environment'),(4,4,'Pulse of Care','Health Screening','Offering free health screenings and basic medical care.','Health'),(5,5,'Paws & Hearts','Animal Rescue','Rescuing animals from shelters and finding them homes.','Animal Welfare'),(6,6,'Code the Future','Educational Program','Free workshops to teach kids how to code and use technology.','Education'),(7,7,'Crystal Clear Waters','Water Purification','Installing water filtration systems in rural areas.','Health'),(8,8,'Lead the Way','Youth Leadership','Leadership development programs for young people.','Education'),(9,9,'The Giving Table','Meal Distribution','Collecting and distributing food to families in need.','Disaster Response'),(10,10,'Safe Streets Initiative','Disaster Relief','Educating communities on crime prevention and safety measures.','Public Safety');
+INSERT INTO `community_service` VALUES (1,1,'City Beneath the Stars','Meal Distribution','Providing meals to the homeless in the city center.','Disaster Response'),(2,1,'Read to Rise','Educational Program','Offering free literacy programs for children and adults.','Education'),(3,1,'Roots for Tomorrow','Environmental Action','Planting trees in urban areas to improve air quality.','Environment'),(4,1,'Pulse of Care','Health Screening','Offering free health screenings and basic medical care.','Health'),(5,1,'Paws & Hearts','Animal Rescue','Rescuing animals from shelters and finding them homes.','Animal Welfare'),(6,1,'Code the Future','Educational Program','Free workshops to teach kids how to code and use technology.','Education'),(7,1,'Crystal Clear Waters','Water Purification','Installing water filtration systems in rural areas.','Health'),(8,1,'Lead the Way','Youth Leadership','Leadership development programs for young people.','Education'),(9,1,'The Giving Table','Meal Distribution','Collecting and distributing food to families in need.','Disaster Response'),(10,1,'Safe Streets Initiative','Disaster Relief','Educating communities on crime prevention and safety measures.','Public Safety');
 /*!40000 ALTER TABLE `community_service` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -72,7 +72,7 @@ CREATE TABLE `organization` (
 
 LOCK TABLES `organization` WRITE;
 /*!40000 ALTER TABLE `organization` DISABLE KEYS */;
-INSERT INTO `organization` VALUES (1,'City Outreach','123-456-7890','123 Main St, Cityville','pass123','www.cityoutreach.org','Providing support and services to the underprivileged.'),(2,'Books for All','987-654-3210','456 Elm St, Booktown','pass123','www.booksforall.org','Promoting literacy and education worldwide.'),(3,'Green Future','555-123-4567','789 Oak St, GreenCity','pass123','www.greenfuture.org','Protecting the environment through community action.'),(4,'Health for All','222-333-4444','101 Maple St, Healthville','pass123','www.healthforall.org','Delivering free health care to underserved communities.'),(5,'Paws United','666-555-4444','202 Pine St, Petland','pass123','www.pawsunited.org','Rescuing animals and providing them with forever homes.'),(6,'Tech Reach','333-777-8888','303 Birch St, TechCity','pass123','www.techreach.org','Bringing technology education to children and youth.'),(7,'Pure Water','444-555-6666','404 Cedar St, Waterside','pass123','www.purewater.org','Delivering clean water solutions to communities in need.'),(8,'Young Leaders','555-666-7777','505 Fir St, Leadtown','pass123','www.youngleaders.org','Empowering youth through leadership development.'),(9,'Feeding Hands','111-222-3333','606 Pine St, Foodville','pass123','www.feedinghands.org','Providing food security to families in need.'),(10,'Safe Communities','777-888-9999','707 Willow St, SafeTown','pass123','www.safecommunities.org','Educating communities on safety and crime prevention.');
+INSERT INTO `organization` VALUES (1,'City Outreach','123-456-7890','123 Main St, Cityville','pass123','www.cityoutreach.org','Providing support and services to the underprivileged.');
 /*!40000 ALTER TABLE `organization` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -208,4 +208,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-04-24  0:21:49
+-- Dump completed on 2025-05-09  0:17:28

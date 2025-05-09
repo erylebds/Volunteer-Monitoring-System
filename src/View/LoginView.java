@@ -1,6 +1,8 @@
 package View;
 
 import Controller.LoginRegisterController;
+import View.Organization.OrganizationView;
+import View.Volunteer.VolunteerView;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;

@@ -69,7 +69,7 @@ public class LoginRegisterController {
 
             ResultSet rs = stmt.executeQuery();
 
-            //Gather Info of the Current User
+            // Gather Info of the Current User
             if (rs.next()) {
                 int orgId = rs.getInt("org_id");
                 String contactInfo = rs.getString("contact_info");
@@ -77,7 +77,7 @@ public class LoginRegisterController {
                 String website = rs.getString("website");
                 String missionStatement = rs.getString("mission_statement");
 
-                //Save Information of User from the Database to the Object class
+                // Save Information of User from the Database to the Object class
                 Organization organization = new Organization();
                 organization.setOrgID(orgId);
                 organization.setContactInfo(contactInfo);
@@ -85,10 +85,10 @@ public class LoginRegisterController {
                 organization.setWebsite(website);
                 organization.setMissionStatement(missionStatement);
 
-                // Store volunteer in session
+                // Store organization in session
                 Session.setLoggedInOrganization(organization);
 
-                System.out.println("Login successful!");
+                System.out.println("Login successful for organization ID: " + orgId);
                 return true;
             } else {
                 System.out.println("Invalid username or password.");
@@ -100,7 +100,6 @@ public class LoginRegisterController {
             return false;
         }
     }
-
 
     public static boolean register(String email, String password, String firstName, String lastName, String phone) {
         String query = "INSERT INTO volunteer (first_name, last_name, email, password, phone_number, status, date_joined) VALUES (?, ?, ?, ?, ?, 'Active', NOW())";

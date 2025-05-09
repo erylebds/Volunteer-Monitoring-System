@@ -19,4 +19,8 @@ public class Session {
     public static Organization getLoggedInOrganization() {
         return loggedInOrganization;
     }
+
+    public static int getLoggedInOrganizationId() {
+        return loggedInOrganization != null ? loggedInOrganization.getOrgID() : -1;
+    }
 }

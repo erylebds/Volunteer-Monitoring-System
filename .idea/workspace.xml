@@ -5,20 +5,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="Volunteer done. Project File upload.">
+      <change afterPath="$PROJECT_DIR$/src/Controller/OrganizationController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Model/VolunteerParticipation.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationRefreshTable.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationServiceTabWindows.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationVolunteersTabWindows.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/JavaVM.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/JavaVM.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/CommunityService.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Model/CommunityService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/Schedule.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Model/Schedule.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Model/Session.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Model/Session.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView$1.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/LoginView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/OrganizationView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/OrganizationView.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/VolunteerView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/VolunteerView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/OrganizationView.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/RegisterView.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/View/RegisterView.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/VolunteerView$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/View/VolunteerView.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/VolunteerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/VolunteerController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Model/Organization.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Model/Organization.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Model/CommunityService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Model/CommunityService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Model/Schedule.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Model/Schedule.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Model/Session.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Model/Session.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/View/LoginView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/LoginView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/OrganizationView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/OrganizationView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/OrganizationView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/View/RegisterView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/RegisterView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/VolunteerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/volunteer.sql" beforeDir="false" afterPath="$PROJECT_DIR$/volunteer.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,28 +74,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.DatabaseConnection.executor": "Run",
-    "Application.JavaVM.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "F:/IdeaProjects/TeamBangan",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "configurable.group.appearance",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.DatabaseConnection.executor&quot;: &quot;Run&quot;,
+    &quot;Application.JavaVM.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Programming Projects/IdeaProjects/cs221_teambangan&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.appearance&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="F:\IdeaProjects\TeamBangan" />
@@ -132,6 +147,11 @@
       <workItem from="1745842857840" duration="1354000" />
       <workItem from="1745846477296" duration="21000" />
       <workItem from="1746501697336" duration="6480000" />
+      <workItem from="1746528152758" duration="2335000" />
+      <workItem from="1746543309669" duration="18000" />
+      <workItem from="1746626992916" duration="7758000" />
+      <workItem from="1746712086388" duration="14392000" />
+      <workItem from="1746799355175" duration="3313000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />
@@ -146,6 +166,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Volunteer done. Project File upload." />
