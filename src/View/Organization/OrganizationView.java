@@ -299,6 +299,84 @@ public class OrganizationView {
 
     public static JPanel createVolunteerLogsPanel() {
         JPanel volunteerLogsPanel = new JPanel(new BorderLayout());
+        volunteerLogsPanel.setBackground(new Color(241, 195, 91));
+
+        / Main Panel to hold both tables
+        JPanel mainPanel = new JPanel();
+        mainPanel.setLayout(new GridLayout(2, 1, 20, 20));
+        mainPanel.setOpaque(false);
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+
+        // === Volunteer Participation Records Section ===
+        JPanel volunteerParticipationContainer = new JPanel(new BorderLayout(10, 10));
+        volunteerParticipationContainer.setOpaque(false);
+
+        // Volunteer Participation Records Title
+        JLabel participationLabel = new JLabel("Volunteer Participation Records");
+        participationLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        participationLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
+        volunteerParticipationContainer.add(participationLabel, BorderLayout.NORTH);
+
+        // Volunteer Participation Records Table
+        String[] volunteerParticipationColumns = {"Volunteer ID", "Service ID", "Schedule ID", "Location", "First Name", "Last Name", "Phone Number"};
+        DefaultTableModel volunteerParticipationModel = new DefaultTableModel(new Object[0][7], volunteerParticipationColumns);
+        JTable volunteerParticipationTable = new JTable(volunteerParticipationModel);
+        volunteerParticipationTable.setRowHeight(30);
+        volunteerParticipationTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        JScrollPane volunteerParticipationScrollPane = new JScrollPane(volunteerParticipationTable);
+        volunteerParticipationScrollPane.setPreferredSize(new Dimension(600, 250));
+
+        OrganizationController.populateVolunteerParticipationRecordsTable(volunteerParticipationTable);
+        volunteerParticipationContainer.add(volunteerParticipationScrollPane, BorderLayout.CENTER);
+
+        // Set alternating row colors
+        volunteerParticipationTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                                                       boolean hasFocus, int row, int column) {
+                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
+                return c;
+            }
+        });
+
+        // === Volunteer Hour Logs Section ===
+        JPanel volunteerHourLogsContainer = new JPanel(new BorderLayout(10, 10));
+        volunteerHourLogsContainer.setOpaque(false);
+
+        // Volunteer Hour Logs Title
+        JLabel hourLogsLabel = new JLabel("Volunteer Hour Logs");
+        hourLogsLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        hourLogsLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
+        volunteerHourLogsContainer.add(hourLogsLabel, BorderLayout.NORTH);
+
+        // Volunteer Hour Logs Table
+        String[] hourLogsColumns = {"Volunteer ID", "Service ID", "Schedule ID", "Hours ID", "Date Logged", "Hours Logged"};
+        DefaultTableModel hourLogsModel = new DefaultTableModel(new Object[0][6], hourLogsColumns);
+        JTable hourLogsTable = new JTable(hourLogsModel);
+        hourLogsTable.setRowHeight(30);
+        hourLogsTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        JScrollPane hourLogsScrollPane = new JScrollPane(hourLogsTable);
+        hourLogsScrollPane.setPreferredSize(new Dimension(600, 250));
+
+        OrganizationController.populateVolunteerHourLogsTable(hourLogsTable);
+        volunteerHourLogsContainer.add(hourLogsScrollPane, BorderLayout.CENTER);
+
+        // Set alternating row colors
+        hourLogsTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                                                       boolean hasFocus, int row, int column) {
+                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
+                return c;
+            }
+        });
+
+        // Add both sections to the main panel
+        mainPanel.add(volunteerParticipationContainer);
+        mainPanel.add(volunteerHourLogsContainer);
+
+        // Add the main panel to the volunteer logs panel
+        volunteerLogsPanel.add(mainPanel, BorderLayout.CENTER);
 
         return volunteerLogsPanel;
     }
