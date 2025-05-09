@@ -153,7 +153,6 @@ public class RegisterView {
             }
         });
 
-
         cancelButton.addActionListener((ActionEvent e) -> {
             LoginView.loginView();
             registerFrame.dispose();

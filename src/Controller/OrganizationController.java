@@ -290,6 +290,70 @@ public class OrganizationController {
         }
     }
 
+    public static void updateRegisteredVolunteerStatus(JTable table, boolean isActive) {
+        int selectedRow = table.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(null, "Please select a row first.");
+            return;
+        }
+
+        // Assuming the volunteer ID is in the first column
+        int volunteerId = (int) table.getValueAt(selectedRow, 0);
+        String newStatus = isActive ? "Active" : "Inactive";
+
+        try (Connection conn = DatabaseConnection.connect()) {
+            String query = "UPDATE volunteer SET status = ? WHERE volunteer_id = ?";
+            try (PreparedStatement stmt = conn.prepareStatement(query)) {
+                stmt.setString(1, newStatus);
+                stmt.setInt(2, volunteerId);
+                int rowsAffected = stmt.executeUpdate();
+
+                if (rowsAffected > 0) {
+                    JOptionPane.showMessageDialog(null, "Volunteer status updated to " + newStatus + " successfully!");
+                    // Refresh the table to reflect the changes
+                    OrganizationRefreshTable.refreshRegisteredVolunteersTable(table);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Failed to update volunteer status.");
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Database error: " + e.getMessage());
+        }
+    }
+
+    public static void updateVolunteerParticipationRequestsStatus(JTable table) {
+        int selectedRow = table.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(null, "Please select a row first.");
+            return;
+        }
+
+        // Extract volunteer ID and schedule ID from the selected row
+        int volunteerId = (int) table.getValueAt(selectedRow, 0);
+        int scheduleId = (int) table.getValueAt(selectedRow, 2);  // Make sure the Schedule ID is in the 3rd column
+        String newStatus = "Confirmed";
+
+        try (Connection conn = DatabaseConnection.connect()) {
+            String query = "UPDATE volunteer_participation SET confirmation_status = ? WHERE volunteer_id = ? AND schedule_id = ?";
+            try (PreparedStatement stmt = conn.prepareStatement(query)) {
+                stmt.setString(1, newStatus);
+                stmt.setInt(2, volunteerId);
+                stmt.setInt(3, scheduleId);
+                int rowsAffected = stmt.executeUpdate();
+
+                if (rowsAffected > 0) {
+                    JOptionPane.showMessageDialog(null, "Participation request status updated to " + newStatus + " successfully!");
+                    // Refresh the table to reflect the changes
+                    OrganizationRefreshTable.refreshVolunteerParticipationRequestsTable(table);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Failed to update participation request status.");
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Database error: " + e.getMessage());
+        }
+    }
+
     public static void populateVolunteerHourLogsTable(JTable table) {
         DefaultTableModel model = (DefaultTableModel) table.getModel();
         model.setRowCount(0); // Clear existing rows

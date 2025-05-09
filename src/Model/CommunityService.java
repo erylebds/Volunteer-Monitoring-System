@@ -1,5 +1,42 @@
 package Model;
 
 public class CommunityService {
-    //Michael Object Reference Class for Community Service
+    private int serviceID;
+    private int orgID;
+    private String name;
+    private String type;
+    private String description;
+    private String category;
+
+    public CommunityService(int serviceID, int orgID, String name, String type, String description, String category) {
+        this.serviceID = serviceID;
+        this.orgID = orgID;
+        this.name = name;
+        this.type = type;
+        this.description = description;
+        this.category = category;
+    }
+
+    public CommunityService() {}
+
+    public int getServiceID() {
+        return serviceID;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
 }
