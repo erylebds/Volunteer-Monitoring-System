@@ -4,10 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="ORGANIZATION FUNCTIONS AND VIEW DONE">
+    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="REMOVE SEARCH BAR">
+      <change afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/VolunteerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/VolunteerController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerRefreshTable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerRefreshTable.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -126,7 +128,7 @@
       <workItem from="1746543309669" duration="18000" />
       <workItem from="1746626992916" duration="7758000" />
       <workItem from="1746712086388" duration="14392000" />
-      <workItem from="1746799355175" duration="10766000" />
+      <workItem from="1746799355175" duration="13580000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />
@@ -152,7 +154,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746809415117</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="REMOVE SEARCH BAR">
+      <option name="closed" value="true" />
+      <created>1746810268811</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1746810268811</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -172,6 +182,17 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Volunteer done. Project File upload." />
     <MESSAGE value="ORGANIZATION FUNCTIONS AND VIEW DONE" />
-    <option name="LAST_COMMIT_MESSAGE" value="ORGANIZATION FUNCTIONS AND VIEW DONE" />
+    <MESSAGE value="REMOVE SEARCH BAR" />
+    <option name="LAST_COMMIT_MESSAGE" value="REMOVE SEARCH BAR" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.ClassCastException" package="java.lang" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

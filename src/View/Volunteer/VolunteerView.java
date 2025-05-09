@@ -13,10 +13,11 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.sql.Date;
+import java.sql.Time;
 import java.util.List;
 
-import static Controller.VolunteerController.updateInformationPanel;
-import static Controller.VolunteerController.updateSchedulePanel;
+import static Controller.VolunteerController.*;
 
 public class VolunteerView {
     public static void volunteerView() {
@@ -396,11 +397,11 @@ public class VolunteerView {
         // Register Button Panel
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.setOpaque(false);
-        JButton checkInButton = new JButton("Check-in");
+        JButton checkInButton = new JButton("Add Logs");
         checkInButton.setFont(new Font("Arial", Font.BOLD, 16));
         buttonPanel.add(checkInButton);
 
-        JButton checkOutButton = new JButton("Check-Out");
+        JButton checkOutButton = new JButton("Edit Logs");
         checkOutButton.setFont(new Font("Arial", Font.BOLD, 16));
         buttonPanel.add(checkOutButton);
 
@@ -412,25 +413,64 @@ public class VolunteerView {
         checkOutButton.setForeground(Color.WHITE);
         checkOutButton.setBorder(RoundedBorder.createButtonRoundedBorder(checkOutButton, 10, new Color(255, 153, 51)));
 
+        //ADD HOUR LOGS
+        checkInButton.addActionListener((ActionEvent e) -> {
+            int selectedRow = table.getSelectedRow();
+            if (selectedRow != -1) {
+                String serviceName = String.valueOf(table.getValueAt(selectedRow, 0)); // Get the service name from the table
+                int serviceId = getServiceIdByName(serviceName); // Lookup service ID based on service name
+                if (serviceId != -1) {
+                    VolunteerPopUpWindows.addVolunteerHoursWindow(serviceId); // Pass service ID to pop-up window
+                } else {
+                    JOptionPane.showMessageDialog(participationPanel, "Service ID not found for selected service.");
+                }
+            } else {
+                JOptionPane.showMessageDialog(participationPanel, "Please select a service first.");
+            }
+        });
+
+        //EDIT HOUR LOGS
+        checkOutButton.addActionListener((ActionEvent e) -> {
+            int selectedRow = table.getSelectedRow();
+            if (selectedRow != -1) {
+                String serviceName = String.valueOf(table.getValueAt(selectedRow, 0));
+                int serviceId = getServiceIdByName(serviceName); // Lookup service ID based on service name
+
+                // Extract only the service date and hours logged from the selected row
+                Date dateLogged = (Date) table.getValueAt(selectedRow, 2);
+                int hoursLogged = (int) table.getValueAt(selectedRow, 3);
+
+                // Pass the extracted data to the pop-up window
+                VolunteerPopUpWindows.editVolunteerHoursWindow(serviceId, dateLogged, hoursLogged);
+            } else {
+                JOptionPane.showMessageDialog(participationPanel, "Please select a service first.");
+            }
+        });
+
         //Add components to main panel
         schedulePanel.add(informationPanel, BorderLayout.CENTER);
         schedulePanel.add(buttonPanel, BorderLayout.SOUTH);
 
-        //Show schedule information of the first row by default
         if (table.getRowCount() > 0) {
-            table.setRowSelectionInterval(0, 0); // select first row
-            int firstServiceId = (int) table.getValueAt(0, 0);
-            updateInformationPanel(firstServiceId, serviceTypeValue, locationValue, roleValue);
+            table.setRowSelectionInterval(0, 0); // Select first row
+            String firstServiceName = (String) table.getValueAt(0, 0); // Get service name
+            int firstServiceId = VolunteerController.getServiceIdByName(firstServiceName); // Convert to service ID
+
+            if (firstServiceId != -1) {
+                updateInformationPanel(firstServiceId, serviceTypeValue, locationValue, roleValue);
+            }
         }
 
-        //Update schedule panel when a community service row is selected
         table.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 int selectedRow = table.getSelectedRow();
                 if (selectedRow != -1) {
-                    int firstServiceId = (int) table.getValueAt(0, 0);
+                    String selectedServiceName = (String) table.getValueAt(selectedRow, 0);
+                    int selectedServiceId = VolunteerController.getServiceIdByName(selectedServiceName);
 
-                   updateInformationPanel(firstServiceId, serviceTypeValue, locationValue, roleValue);
+                    if (selectedServiceId != -1) {
+                        updateInformationPanel(selectedServiceId, serviceTypeValue, locationValue, roleValue);
+                    }
                 }
             }
         });

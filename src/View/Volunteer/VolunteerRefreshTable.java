@@ -110,7 +110,6 @@ public class VolunteerRefreshTable {
 
             // Populate the table with the result set
             while (rs.next()) {
-                int serviceId = rs.getInt("service_id");
                 String serviceName = rs.getString("service_name");
                 String confirmationStatus = rs.getString("confirmation_status");
                 Date dateLogged = rs.getDate("date_logged");
@@ -118,7 +117,6 @@ public class VolunteerRefreshTable {
 
                 // Add the data to the table model
                 model.addRow(new Object[] {
-                        serviceId,
                         serviceName,
                         confirmationStatus,
                         dateLogged,

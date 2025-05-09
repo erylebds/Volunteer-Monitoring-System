@@ -205,7 +205,6 @@ public class VolunteerController {
     public static void populateVolunteerParticipation(JTable table) {
         Volunteer volunteer = Session.getLoggedInVolunteer();
 
-        // Check if a volunteer is logged in
         if (volunteer == null) {
             System.out.println("No volunteer is logged in.");
             return;
@@ -214,31 +213,27 @@ public class VolunteerController {
         int volunteerId = volunteer.getId();
 
         String query = """
-SELECT 
-    cs.service_id, 
-    cs.service_name, 
-    cs.service_type, 
-    cs.description, 
-    vp.confirmation_status, 
-    vh.date_logged, 
-    vh.hours_logged
-FROM community_service cs
-JOIN schedule s ON cs.service_id = s.service_id
-JOIN volunteer_participation vp ON s.schedule_id = vp.schedule_id
-LEFT JOIN volunteer_hours vh 
-    ON vp.volunteer_id = vh.volunteer_id 
-    AND vp.schedule_id = vh.schedule_id
-WHERE vp.volunteer_id = ?
-""";
+        SELECT 
+            cs.service_name, 
+            vp.confirmation_status, 
+            vh.date_logged, 
+            vh.hours_logged
+        FROM community_service cs
+        JOIN schedule s ON cs.service_id = s.service_id
+        JOIN volunteer_participation vp ON s.schedule_id = vp.schedule_id
+        LEFT JOIN volunteer_hours vh 
+            ON vp.volunteer_id = vh.volunteer_id 
+            AND vp.schedule_id = vh.schedule_id
+        WHERE vp.volunteer_id = ?
+    """;
 
         try (Connection conn = DatabaseConnection.connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            // Set the volunteer ID parameter
             stmt.setInt(1, volunteerId);
-
             ResultSet rs = stmt.executeQuery();
 
+            // Set column headers
             DefaultTableModel model = (DefaultTableModel) table.getModel();
             model.setColumnIdentifiers(new String[] {
                     "Service Name",
@@ -248,14 +243,13 @@ WHERE vp.volunteer_id = ?
             });
             model.setRowCount(0);
 
-            // Populate the table with the result set
+            // Populate the table
             while (rs.next()) {
                 String serviceName = rs.getString("service_name");
                 String confirmationStatus = rs.getString("confirmation_status");
                 String dateLogged = rs.getString("date_logged");
                 String hoursLogged = rs.getString("hours_logged");
 
-                // Add the data to the table model
                 model.addRow(new Object[] {
                         serviceName,
                         confirmationStatus,
@@ -357,5 +351,26 @@ WHERE vp.volunteer_id = ?
         serviceTypeLabel.setText(serviceType);
         locationLabel.setText(location);
         roleLabel.setText(role);
+    }
+
+    // Method to get service_id from community_service by service_name
+    public static int getServiceIdByName(String serviceName) {
+        String query = "SELECT service_id FROM community_service WHERE service_name = ?";
+        try (Connection conn = DatabaseConnection.connect();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, serviceName);  // Set the service name parameter
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("service_id");  // Return the service ID
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Error fetching service ID: " + e.getMessage());
+        }
+
+        // Return -1 if the service name is not found
+        return -1;
     }
 }
