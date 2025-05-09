@@ -95,7 +95,7 @@ public class OrganizationView {
     }
 
     //Method for button customization for nav panel
-    public static void customizeButton(JButton button) {
+    private static void customizeButton(JButton button) {
         Color hexColor = Color.decode("#50A3CC");
         button.setPreferredSize(new Dimension(140, 40));
         button.setForeground(Color.WHITE);
@@ -105,7 +105,7 @@ public class OrganizationView {
     }
 
     //Create Panels for Each Button
-    public static JPanel createServicePanel() {
+    private static JPanel createServicePanel() {
         JPanel servicePanel = new JPanel(new BorderLayout());
         servicePanel.setBackground(new Color(241, 195, 91));
 
@@ -293,7 +293,7 @@ public class OrganizationView {
         return servicePanel;
     }
 
-    public static JPanel createVolunteersPanel() {
+    private static JPanel createVolunteersPanel() {
         JPanel volunteersPanel = new JPanel(new BorderLayout());
         volunteersPanel.setBackground(new Color(241, 195, 91));
 
@@ -436,7 +436,7 @@ public class OrganizationView {
         return volunteersPanel;
     }
 
-    public static JPanel createVolunteerLogsPanel() {
+    private static JPanel createVolunteerLogsPanel() {
         JPanel volunteerLogsPanel = new JPanel(new BorderLayout());
         volunteerLogsPanel.setBackground(new Color(241, 195, 91));
 
@@ -520,7 +520,7 @@ public class OrganizationView {
         return volunteerLogsPanel;
     }
 
-    public static JPanel createOrganizationProfile() {
+    private static JPanel createOrganizationProfile() {
         JPanel profilePanel = new JPanel(new BorderLayout());
         Color baseColor = Color.decode("#F1CC5C");
         profilePanel.setBackground(baseColor);
@@ -652,7 +652,7 @@ public class OrganizationView {
         return profilePanel;
     }
 
-    public static void editProfile(JPanel informationPanel) {
+    private static void editProfile(JPanel informationPanel) {
         JFrame editProfileFrame = new JFrame("Edit Organization Profile");
         editProfileFrame.setSize(500, 350);
         editProfileFrame.setLocationRelativeTo(null);

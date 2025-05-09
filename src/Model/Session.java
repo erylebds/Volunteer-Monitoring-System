@@ -12,6 +12,10 @@ public class Session {
         return loggedInVolunteer;
     }
 
+    public static int getLoggedInVolunteerId() {
+        return loggedInVolunteer != null ? loggedInVolunteer.getId() : -1;
+    }
+
     public static void setLoggedInOrganization(Organization organization) {
         loggedInOrganization = organization;
     }
