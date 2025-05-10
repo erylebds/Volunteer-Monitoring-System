@@ -7,13 +7,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="VOLUNTEER PARTICIPATION TABLE FIXED">
+    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="ADD HOURS AND EDIT HOURS DONE">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/Volunteer/VolunteerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/Volunteer/VolunteerController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/DatabaseConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/DatabaseConnection.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/Organization/OrganizationRefreshTable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/Organization/OrganizationRefreshTable.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/Volunteer/VolunteerRefreshTable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/Volunteer/VolunteerRefreshTable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/volunteer.sql" beforeDir="false" afterPath="$PROJECT_DIR$/volunteer.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,7 +132,7 @@
       <workItem from="1746626992916" duration="7758000" />
       <workItem from="1746712086388" duration="14392000" />
       <workItem from="1746799355175" duration="14096000" />
-      <workItem from="1746887113713" duration="8488000" />
+      <workItem from="1746887113713" duration="9462000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />
@@ -191,7 +190,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746896876910</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="ADD HOURS AND EDIT HOURS DONE">
+      <option name="closed" value="true" />
+      <created>1746898339893</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1746898339893</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -215,7 +222,8 @@
     <MESSAGE value="VOLUNTEER PARTICIPATION ADD LOG HOURS AND EDIT LOG HOURS UI DONE" />
     <MESSAGE value="SCHEDULE TABLE FIXED" />
     <MESSAGE value="VOLUNTEER PARTICIPATION TABLE FIXED" />
-    <option name="LAST_COMMIT_MESSAGE" value="VOLUNTEER PARTICIPATION TABLE FIXED" />
+    <MESSAGE value="ADD HOURS AND EDIT HOURS DONE" />
+    <option name="LAST_COMMIT_MESSAGE" value="ADD HOURS AND EDIT HOURS DONE" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
