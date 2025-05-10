@@ -83,7 +83,7 @@ public class VolunteerRefreshTable {
 
         // Query to fetch volunteer hours data
         String query = """
-            SELECT
+             SELECT
                                          cs.service_id,
                                          cs.service_name,
                                          vp.confirmation_status,
@@ -98,7 +98,6 @@ public class VolunteerRefreshTable {
                                      WHERE vp.volunteer_id = ?
                                      GROUP BY cs.service_id, vp.confirmation_status
                                      ORDER BY cs.service_name;
-                                     
     """;
 
         try (Connection conn = DatabaseConnection.connect();

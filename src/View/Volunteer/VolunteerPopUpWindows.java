@@ -12,7 +12,7 @@ import java.sql.Date;
 import java.sql.Time;
 
 public class VolunteerPopUpWindows {
-    public static void addVolunteerHoursWindow(int serviceID) {
+    public static void addVolunteerHoursWindow(int serviceID, JTable table) {
         int volunteerID = Session.getLoggedInVolunteerId();
 
         JFrame scheduleFrame = new JFrame("Add Volunteer Hours"); //Add Community Service Frame
@@ -130,6 +130,7 @@ public class VolunteerPopUpWindows {
             if (volunteerIdInt == 0 || serviceIdInt == 0 || serviceDate.isEmpty() || serviceHours == 0) {
                 JOptionPane.showMessageDialog(null, "Please fill in all fields!");
             } else {
+                VolunteerController.addVolunteerHours(serviceIdInt, serviceDate, serviceHours, table);
                 scheduleFrame.dispose();
             }
         });
@@ -154,7 +155,7 @@ public class VolunteerPopUpWindows {
         scheduleFrame.setVisible(true);
     }
 
-    public static void editVolunteerHoursWindow(int serviceID, Date serviceDate, int serviceHours) {
+    public static void editVolunteerHoursWindow(int serviceID, Date serviceDate, int serviceHours, JTable table) {
         int volunteerID = Session.getLoggedInVolunteerId();
 
         JFrame scheduleFrame = new JFrame("Add Volunteer Hours"); //Add Community Service Frame
@@ -247,7 +248,7 @@ public class VolunteerPopUpWindows {
 
         //Button Panel of Register Frame
         JPanel buttonPanel = new JPanel();
-        JButton editHoursButton = new JButton("Add Hours");
+        JButton editHoursButton = new JButton("Edit Hours");
         JButton cancelButton = new JButton("Cancel");
 
         Color addScheduleButtonColor = new Color(102, 153, 204);
@@ -272,6 +273,7 @@ public class VolunteerPopUpWindows {
             if (volunteerIdInt == 0 || serviceIdInt == 0 || serviceDateData.equals(0) || serviceHoursData == 0) {
                 JOptionPane.showMessageDialog(null, "Please fill in all fields!");
             } else {
+                VolunteerController.updateVolunteerHours(serviceIdInt, String.valueOf(serviceDateData), serviceHoursData, table);
                 scheduleFrame.dispose();
             }
         });

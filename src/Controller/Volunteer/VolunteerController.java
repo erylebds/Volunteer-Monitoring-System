@@ -121,7 +121,7 @@ public class VolunteerController {
         locationLabel.setText(schedule.getLocation());
     }
 
-    public static boolean registerToCommunityService(int scheduleId) {
+    public static boolean registerToCommunityService(int scheduleId, JTable table) {
         Volunteer volunteer = Session.getLoggedInVolunteer();
 
         if (volunteer == null) {
@@ -141,6 +141,7 @@ public class VolunteerController {
             stmt.setString(4, "Attendee");
 
             int rowsInserted = stmt.executeUpdate();
+            VolunteerRefreshTable.refreshCommunityServiceTable(table);
             return rowsInserted > 0;
 
         } catch (SQLException e) {
@@ -375,6 +376,80 @@ public class VolunteerController {
             VolunteerRefreshTable.refreshVolunteerParticipationTable(table);
         } catch (SQLException e) {
             System.out.println("Error fetching volunteer hours data: " + e.getMessage());
+        }
+    }
+
+    public static void addVolunteerHours(int serviceId, String serviceDate, int serviceHours, JTable table) {
+        int volunteerId = Session.getLoggedInVolunteerId();
+
+        // Validate input data
+        if (serviceId == 0 || serviceDate.isEmpty() || serviceHours <= 0) {
+            JOptionPane.showMessageDialog(null, "Please fill in all fields correctly!");
+            return;
+        }
+
+        // Prepare the SQL statement to insert data
+        String sql = "INSERT INTO volunteer_hours (volunteer_id, schedule_id, hours_logged, date_logged) VALUES (?, ?, ?, ?)";
+
+        try (Connection conn = DatabaseConnection.connect()) {
+            // Prepare the statement
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, volunteerId);   // Set volunteer_id
+            pstmt.setInt(2, serviceId);      // Set schedule_id
+            pstmt.setInt(3, serviceHours);   // Set hours_logged
+            pstmt.setString(4, serviceDate); // Set date_logged
+
+            // Execute the insert statement
+            int result = pstmt.executeUpdate();
+
+            // Provide feedback
+            if (result > 0) {
+                JOptionPane.showMessageDialog(null, "Volunteer hours added successfully!");
+                VolunteerRefreshTable.refreshVolunteerParticipationTable(table);
+            } else {
+                JOptionPane.showMessageDialog(null, "Failed to add volunteer hours.");
+            }
+        } catch (SQLException e) {
+            // Handle SQL exceptions
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    public static void updateVolunteerHours(int serviceId, String serviceDate, int newServiceHours, JTable table) {
+        int volunteerId = Session.getLoggedInVolunteerId();
+
+        // Validate input data
+        if (serviceId == 0 || serviceDate.isEmpty() || newServiceHours <= 0) {
+            JOptionPane.showMessageDialog(null, "Please fill in all fields correctly!");
+            return;
+        }
+
+        // Prepare the SQL statement to update data
+        String sql = "UPDATE volunteer_hours SET hours_logged = ? WHERE volunteer_id = ? AND schedule_id = ? AND date_logged = ?";
+
+        try (Connection conn = DatabaseConnection.connect()) {
+            // Prepare the statement
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1, newServiceHours);  // Set new hours_logged
+            pstmt.setInt(2, volunteerId);      // Set volunteer_id
+            pstmt.setInt(3, serviceId);        // Set schedule_id
+            pstmt.setString(4, serviceDate);   // Set date_logged
+
+            // Execute the update statement
+            int result = pstmt.executeUpdate();
+
+            // Provide feedback
+            if (result > 0) {
+                JOptionPane.showMessageDialog(null, "Volunteer hours updated successfully!");
+                VolunteerRefreshTable.refreshVolunteerParticipationTable(table);
+            } else {
+                JOptionPane.showMessageDialog(null, "No matching record found to update.");
+            }
+        } catch (SQLException e) {
+            // Handle SQL exceptions
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }

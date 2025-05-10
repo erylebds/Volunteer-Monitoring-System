@@ -1,6 +1,7 @@
 package View.Volunteer;
 
 import Controller.Volunteer.VolunteerController;
+import Controller.Volunteer.VolunteerRefreshTable;
 import Model.Schedule;
 import Model.Session;
 import Model.Volunteer;
@@ -74,7 +75,9 @@ public class VolunteerView {
         cardLayout.show(contentPanel, "CommunityService");
 
         //Button Functions
-        communityServiceButton.addActionListener(e -> cardLayout.show(contentPanel, "CommunityService"));
+        communityServiceButton.addActionListener(e ->  {
+            cardLayout.show(contentPanel, "CommunityService");
+        });
         volunteerParticipationButton.addActionListener(e -> cardLayout.show(contentPanel, "Participation"));
         volunteerProfileButton.addActionListener(e -> cardLayout.show(contentPanel, "VolunteerProfile"));
 
@@ -133,6 +136,7 @@ public class VolunteerView {
     table.setPreferredScrollableViewportSize(new Dimension(800, 250));
     tableScrollPane.setBorder(BorderFactory.createEmptyBorder());
 
+    VolunteerRefreshTable.refreshCommunityServiceTable(table);
     VolunteerController.populateCommunityService(table); // Populate the community service table
 
     //Schedule Panel for Community Service
@@ -277,7 +281,7 @@ public class VolunteerView {
     registerButton.addActionListener((ActionEvent e) -> {
         int scheduleId = Integer.parseInt(scheduleIdValue.getText());
 
-        boolean success = VolunteerController.registerToCommunityService(scheduleId);
+        boolean success = VolunteerController.registerToCommunityService(scheduleId, table);
 
         if (success) {
             JOptionPane.showMessageDialog(communityServicePanel, "Registration Successful!");
@@ -338,6 +342,7 @@ public class VolunteerView {
         table.setPreferredScrollableViewportSize(new Dimension(800, 250));
         tableScrollPane.setBorder(BorderFactory.createEmptyBorder());
 
+        VolunteerRefreshTable.refreshVolunteerParticipationTable(table);
         VolunteerController.populateVolunteerParticipation(table);
 
         //Schedule Panel for Community Service
@@ -417,7 +422,7 @@ public class VolunteerView {
                 String serviceName = String.valueOf(table.getValueAt(selectedRow, 0)); // Get the service name from the table
                 int serviceId = getServiceIdByName(serviceName); // Lookup service ID based on service name
                 if (serviceId != -1) {
-                    VolunteerPopUpWindows.addVolunteerHoursWindow(serviceId); // Pass service ID to pop-up window
+                    VolunteerPopUpWindows.addVolunteerHoursWindow(serviceId, table); // Pass service ID to pop-up window
                 } else {
                     JOptionPane.showMessageDialog(participationPanel, "Service ID not found for selected service.");
                 }
@@ -434,11 +439,11 @@ public class VolunteerView {
                 int serviceId = getServiceIdByName(serviceName); // Lookup service ID based on service name
 
                 // Extract only the service date and hours logged from the selected row
-                Date dateLogged = (Date) table.getValueAt(selectedRow, 2);
-                int hoursLogged = (int) table.getValueAt(selectedRow, 3);
+                String dateLogged = (String) table.getValueAt(selectedRow, 2);
+                String hoursLogged = (String) table.getValueAt(selectedRow, 3);
 
                 // Pass the extracted data to the pop-up window
-                VolunteerPopUpWindows.editVolunteerHoursWindow(serviceId, dateLogged, hoursLogged);
+                VolunteerPopUpWindows.editVolunteerHoursWindow(serviceId, Date.valueOf(dateLogged), Integer.parseInt(hoursLogged), table);
             } else {
                 JOptionPane.showMessageDialog(participationPanel, "Please select a service first.");
             }
