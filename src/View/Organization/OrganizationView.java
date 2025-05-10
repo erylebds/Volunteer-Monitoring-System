@@ -1,21 +1,18 @@
 package View.Organization;
 
-import Controller.OrganizationController;
-import Controller.VolunteerController;
+import Controller.Organization.OrganizationController;
+import Controller.Volunteer.VolunteerController;
 import Model.Organization;
 import Model.Session;
 import Model.Volunteer;
-import Model.VolunteerParticipation;
 import View.LoginView;
 import View.RoundedBorder;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.JTableHeader;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.util.ArrayList;
 
 public class OrganizationView {
     public static void organizationView() {

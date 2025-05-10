@@ -1,6 +1,6 @@
 package View.Organization;
 
-import Controller.OrganizationController;
+import Controller.Organization.OrganizationController;
 import View.RoundedBorder;
 
 import javax.swing.*;

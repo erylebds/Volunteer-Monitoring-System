@@ -1,6 +1,6 @@
 package View.Volunteer;
 
-import Controller.VolunteerController;
+import Controller.Volunteer.VolunteerController;
 import Model.Session;
 import View.RoundedBorder;
 
@@ -130,7 +130,6 @@ public class VolunteerPopUpWindows {
             if (volunteerIdInt == 0 || serviceIdInt == 0 || serviceDate.isEmpty() || serviceHours == 0) {
                 JOptionPane.showMessageDialog(null, "Please fill in all fields!");
             } else {
-                VolunteerController.addVolunteerHours(volunteerIdInt, serviceIdInt, serviceDate, serviceHours);
                 scheduleFrame.dispose();
             }
         });
@@ -268,9 +267,9 @@ public class VolunteerPopUpWindows {
             int volunteerIdInt = Integer.parseInt(volunteerIDField.getText());
             int serviceIdInt = Integer.parseInt(serviceIDField.getText());
             Date serviceDateData = Date.valueOf(serviceDateField.getText());
-            Time serviceHoursData = Time.valueOf(serviceHoursField.getText());
+            int serviceHoursData = Integer.parseInt(serviceHoursField.getText());
 
-            if (volunteerIdInt == 0 || serviceIdInt == 0 || serviceDateData.equals(0) || serviceHoursData.equals(0)) {
+            if (volunteerIdInt == 0 || serviceIdInt == 0 || serviceDateData.equals(0) || serviceHoursData == 0) {
                 JOptionPane.showMessageDialog(null, "Please fill in all fields!");
             } else {
                 scheduleFrame.dispose();

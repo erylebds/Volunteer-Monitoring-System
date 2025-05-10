@@ -1,5 +1,6 @@
-package Controller;
+package Controller.Organization;
 
+import Controller.DatabaseConnection;
 import Model.Session;
 
 import javax.swing.*;

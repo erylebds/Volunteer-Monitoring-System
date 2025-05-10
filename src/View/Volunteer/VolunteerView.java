@@ -1,7 +1,6 @@
 package View.Volunteer;
 
-import Controller.VolunteerController;
-import Model.CommunityService;
+import Controller.Volunteer.VolunteerController;
 import Model.Schedule;
 import Model.Session;
 import Model.Volunteer;
@@ -14,10 +13,8 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.sql.Date;
-import java.sql.Time;
-import java.util.List;
 
-import static Controller.VolunteerController.*;
+import static Controller.Volunteer.VolunteerController.*;
 
 public class VolunteerView {
     public static void volunteerView() {
