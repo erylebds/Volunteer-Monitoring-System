@@ -1,6 +1,5 @@
-package View.Organization;
+package Controller;
 
-import Controller.DatabaseConnection;
 import Model.Session;
 
 import javax.swing.*;
@@ -45,14 +44,10 @@ public class OrganizationRefreshTable {
     }
 
     public static void refreshScheduleTable(JTable table) {
-        int orgId = Session.getLoggedInOrganizationId();
         String query = """
-            SELECT s.schedule_id, s.service_id, s.schedule_date, s.start_time, s.end_time, s.location, s.max_volunteers 
-            FROM schedule s 
-            JOIN community_service c ON s.service_id = c.service_id 
-            WHERE c.org_id = ?;
+            SELECT schedule_id, service_id, schedule_date, start_time, end_time, location, max_volunteers FROM schedule
             """;
-        refreshTable(table, query, orgId);
+        refreshTable(table, query);
     }
 
     public static void refreshRegisteredVolunteersTable(JTable table) {
@@ -107,5 +102,10 @@ public class OrganizationRefreshTable {
             ORDER BY vh.volunteer_id;
             """;
         refreshTable(table, query);
+    }
+
+    // Add this helper method to refresh the schedule table when adding or editing volunteer hours
+    public static void updateScheduleTable(JTable scheduleTable) {
+        refreshScheduleTable(scheduleTable);  // Simply call the refresh method
     }
 }

@@ -1,15 +1,12 @@
 package Controller;
 
 import Model.Session;
-import View.Organization.OrganizationRefreshTable;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
 
 public class OrganizationController {
-    private static OrganizationRefreshTable refreshTable = new OrganizationRefreshTable();
-
     public static void populateCommunityService(JTable table) {
         int orgId = Session.getLoggedInOrganizationId();
 
@@ -32,7 +29,7 @@ public class OrganizationController {
             }
 
             System.out.println("Community Service data loaded successfully.");
-            refreshTable.refreshCommunityServiceTable(table);
+            OrganizationRefreshTable.refreshCommunityServiceTable(table);
         } catch (SQLException e) {
             System.out.println("Error fetching community service data: " + e.getMessage());
         }
@@ -52,7 +49,7 @@ public class OrganizationController {
                 stmt.setString(5, description);
                 stmt.executeUpdate();
                 JOptionPane.showMessageDialog(null, "Community Service added successfully!");
-                refreshTable.refreshCommunityServiceTable(table);
+                OrganizationRefreshTable.refreshCommunityServiceTable(table);
             }
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Database error: " + e.getMessage());
@@ -72,7 +69,7 @@ public class OrganizationController {
                 stmt.setInt(5, orgId);
                 stmt.executeUpdate();
                 JOptionPane.showMessageDialog(null, "Community Service updated successfully!");
-                refreshTable.refreshCommunityServiceTable(table);
+                OrganizationRefreshTable.refreshCommunityServiceTable(table);
             }
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Failed to update community service: " + e.getMessage());
@@ -80,17 +77,14 @@ public class OrganizationController {
     }
 
     public static void populateSchedule(JTable table) {
-        int orgId = Session.getLoggedInOrganizationId();
-        String query = "SELECT s.schedule_id, s.service_id, s.schedule_date, s.start_time, s.end_time, s.location, s.max_volunteers " +
-                "FROM schedule s JOIN community_service c ON s.service_id = c.service_id WHERE c.org_id = ?";
+        String query = "SELECT schedule_id, service_id, schedule_date, start_time, end_time, location, max_volunteers FROM schedule";
 
         try (Connection conn = DatabaseConnection.connect();
              PreparedStatement stmt = conn.prepareStatement(query)) {
-            stmt.setInt(1, orgId);
             ResultSet rs = stmt.executeQuery();
 
             DefaultTableModel model = (DefaultTableModel) table.getModel();
-            model.setRowCount(0);
+            model.setRowCount(0);  // Clear existing data in the table
 
             while (rs.next()) {
                 int scheduleId = rs.getInt("schedule_id");
@@ -105,18 +99,19 @@ public class OrganizationController {
             }
 
             System.out.println("Schedule data loaded successfully.");
-            refreshTable.refreshScheduleTable(table);
+            OrganizationRefreshTable.refreshScheduleTable(table);
+
         } catch (SQLException e) {
             System.out.println("Error fetching schedule data: " + e.getMessage());
         }
     }
 
-    public static void addScheduleToACommunityService(int serviceId, int scheduleId, Date scheduleDate, Time startTime, Time endTime, String location, int maxVolunteers, JTable table) {
+    public static void addScheduleToACommunityService(int scheduleId, int serviceId, Date scheduleDate, Time startTime, Time endTime, String location, int maxVolunteers, JTable table) {
         try (Connection conn = DatabaseConnection.connect()) {
             String sql = "INSERT INTO schedule (schedule_id, service_id, schedule_date, start_time, end_time, location, max_volunteers) VALUES (?, ?, ?, ?, ?, ?, ?)";
             PreparedStatement stmt = conn.prepareStatement(sql);
-            stmt.setInt(1, serviceId);
-            stmt.setInt(2, scheduleId);
+            stmt.setInt(1, scheduleId);
+            stmt.setInt(2, serviceId);
             stmt.setString(3, String.valueOf(scheduleDate));
             stmt.setString(4, String.valueOf(startTime));
             stmt.setString(5, String.valueOf(endTime));
@@ -125,7 +120,7 @@ public class OrganizationController {
             stmt.executeUpdate();
 
             JOptionPane.showMessageDialog(null, "Schedule added successfully!");
-            refreshTable.refreshScheduleTable(table);
+            OrganizationRefreshTable.refreshScheduleTable(table);
 
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(null, "Database error: " + ex.getMessage());
@@ -170,7 +165,7 @@ public class OrganizationController {
 
             stmt.executeUpdate();
             JOptionPane.showMessageDialog(null, "Schedule updated successfully!");
-            refreshTable.refreshScheduleTable(table);
+            OrganizationRefreshTable.refreshScheduleTable(table);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Failed to update schedule: " + e.getMessage());
         }
@@ -200,7 +195,7 @@ public class OrganizationController {
             }
 
             System.out.println("Volunteer data loaded successfully.");
-            refreshTable.refreshRegisteredVolunteersTable(table);
+            OrganizationRefreshTable.refreshRegisteredVolunteersTable(table);
 
         } catch (SQLException e) {
             System.out.println("Error fetching community service data: " + e.getMessage());
@@ -239,7 +234,7 @@ public class OrganizationController {
             }
 
             System.out.println("Volunteer participation requests loaded successfully.");
-            refreshTable.refreshVolunteerParticipationRequestsTable(table);
+            OrganizationRefreshTable.refreshVolunteerParticipationRequestsTable(table);
 
         } catch (SQLException e) {
             System.out.println("Error fetching volunteer participation data: " + e.getMessage());
@@ -282,7 +277,7 @@ public class OrganizationController {
                 model.addRow(new Object[]{volunteerId, serviceId, scheduleId, location, firstName, lastName, phoneNumber});
             }
 
-            refreshTable.refreshVolunteerParticipationRecordsTable(table);
+            OrganizationRefreshTable.refreshVolunteerParticipationRecordsTable(table);
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -387,7 +382,7 @@ public class OrganizationController {
                 model.addRow(new Object[]{volunteerId, serviceId, scheduleId, hoursId, dateLogged, hoursLogged});
             }
 
-            refreshTable.refreshVolunteerHourLogsTable(table);
+            OrganizationRefreshTable.refreshVolunteerHourLogsTable(table);
         } catch (SQLException e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(null, "Error loading volunteer hour logs.", "Database Error", JOptionPane.ERROR_MESSAGE);

@@ -4,13 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="REMOVE SEARCH BAR">
-      <change afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" afterDir="false" />
+    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="VOLUNTEER PARTICIPATION ADD LOG HOURS AND EDIT LOG HOURS UI DONE">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/VolunteerController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/OrganizationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/OrganizationController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Controller/VolunteerController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/VolunteerController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerRefreshTable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerRefreshTable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Organization/OrganizationRefreshTable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/OrganizationRefreshTable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Organization/OrganizationServiceTabWindows.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationServiceTabWindows.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerPopUpWindows.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,28 +53,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.DatabaseConnection.executor": "Run",
-    "Application.JavaVM.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "D:/Programming Projects/IdeaProjects/cs221_teambangan",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "configurable.group.appearance",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.DatabaseConnection.executor&quot;: &quot;Run&quot;,
+    &quot;Application.JavaVM.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Programming Projects/IdeaProjects/cs221_teambangan&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.appearance&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="F:\IdeaProjects\TeamBangan" />
@@ -128,7 +130,8 @@
       <workItem from="1746543309669" duration="18000" />
       <workItem from="1746626992916" duration="7758000" />
       <workItem from="1746712086388" duration="14392000" />
-      <workItem from="1746799355175" duration="13580000" />
+      <workItem from="1746799355175" duration="14096000" />
+      <workItem from="1746887113713" duration="4984000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />
@@ -162,7 +165,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746810268811</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="VOLUNTEER PARTICIPATION ADD LOG HOURS AND EDIT LOG HOURS UI DONE">
+      <option name="closed" value="true" />
+      <created>1746813420831</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1746813420831</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -183,7 +194,8 @@
     <MESSAGE value="Volunteer done. Project File upload." />
     <MESSAGE value="ORGANIZATION FUNCTIONS AND VIEW DONE" />
     <MESSAGE value="REMOVE SEARCH BAR" />
-    <option name="LAST_COMMIT_MESSAGE" value="REMOVE SEARCH BAR" />
+    <MESSAGE value="VOLUNTEER PARTICIPATION ADD LOG HOURS AND EDIT LOG HOURS UI DONE" />
+    <option name="LAST_COMMIT_MESSAGE" value="VOLUNTEER PARTICIPATION ADD LOG HOURS AND EDIT LOG HOURS UI DONE" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

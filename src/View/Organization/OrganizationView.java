@@ -130,6 +130,37 @@ public class OrganizationView {
         OrganizationController.populateCommunityService(serviceTable);
         communityServiceContainer.add(serviceScrollPane, BorderLayout.CENTER); //Location of community service panel
 
+        // Schedule Section
+        JPanel scheduleContainer = new JPanel(new BorderLayout(10, 10));
+        scheduleContainer.setOpaque(false);
+
+        //Schedule Label
+        JLabel scheduleLabel = new JLabel("Schedule");
+        scheduleLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        scheduleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
+        scheduleContainer.add(scheduleLabel, BorderLayout.NORTH);
+
+        //Schedule Table
+        String[] scheduleColumns = {"Schedule ID", "Service ID", "Schedule Date", "Start Time", "End Time", "Location", "Max Volunteers"};
+        DefaultTableModel scheduleModel = new DefaultTableModel(new Object[0][7], scheduleColumns);
+        JTable scheduleTable = new JTable(scheduleModel);
+        scheduleTable.setRowHeight(30);
+        scheduleTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        JScrollPane scheduleScrollPane = new JScrollPane(scheduleTable);
+        scheduleScrollPane.setPreferredSize(new Dimension(600, 250));
+        OrganizationController.populateSchedule(scheduleTable);
+        scheduleContainer.add(scheduleScrollPane, BorderLayout.CENTER);
+
+        //Set color of cells
+        scheduleTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
+                                                           boolean hasFocus, int row, int column) {
+                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
+                return c;
+            }
+        });
+
         //Set color of cells
         serviceTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
@@ -190,7 +221,7 @@ public class OrganizationView {
                             String serviceName = serviceTable.getValueAt(selectedRowToAdd, 1).toString();
 
                             // Open Add Schedule Window
-                            OrganizationServiceTabWindows.addScheduleWindow(serviceId, serviceName, serviceTable);
+                            OrganizationServiceTabWindows.addScheduleWindow(serviceId, serviceName, scheduleTable);
                         }
                         break;
                 }
@@ -198,37 +229,6 @@ public class OrganizationView {
         }
 
         communityServiceContainer.add(serviceButtonPanel, BorderLayout.EAST);
-
-        // Schedule Section
-        JPanel scheduleContainer = new JPanel(new BorderLayout(10, 10));
-        scheduleContainer.setOpaque(false);
-
-        //Schedule Label
-        JLabel scheduleLabel = new JLabel("Schedule");
-        scheduleLabel.setFont(new Font("Arial", Font.BOLD, 20));
-        scheduleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 0));
-        scheduleContainer.add(scheduleLabel, BorderLayout.NORTH);
-
-        //Schedule Table
-        String[] scheduleColumns = {"Schedule ID", "Service ID", "Schedule Date", "Start Time", "End Time", "Location", "Max Volunteers"};
-        DefaultTableModel scheduleModel = new DefaultTableModel(new Object[0][7], scheduleColumns);
-        JTable scheduleTable = new JTable(scheduleModel);
-        scheduleTable.setRowHeight(30);
-        scheduleTable.setFont(new Font("Arial", Font.PLAIN, 14));
-        JScrollPane scheduleScrollPane = new JScrollPane(scheduleTable);
-        scheduleScrollPane.setPreferredSize(new Dimension(600, 250));
-        OrganizationController.populateSchedule(scheduleTable);
-        scheduleContainer.add(scheduleScrollPane, BorderLayout.CENTER);
-
-        //Set color of cells
-        scheduleTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
-            public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
-                                                           boolean hasFocus, int row, int column) {
-                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                c.setBackground(row % 2 == 0 ? new Color(255, 255, 255) : new Color(206, 229, 242));
-                return c;
-            }
-        });
 
         //Schedule Button Panel
         JPanel scheduleButtonPanel = new JPanel();

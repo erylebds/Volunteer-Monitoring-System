@@ -464,7 +464,7 @@ public class OrganizationServiceTabWindows {
             if (serviceIdInt == 0 || scheduleIdInt == 0 || maxVolunteersInt == 0 || startTime == null || endTime == null || scheduleDate == null || location.isEmpty()) {
                 JOptionPane.showMessageDialog(null, "Please fill in all fields!");
             } else {
-                OrganizationController.addScheduleToACommunityService(serviceIdInt, scheduleIdInt, scheduleDate, startTime, endTime, location, maxVolunteersInt, table);
+                OrganizationController.addScheduleToACommunityService(scheduleIdInt, serviceIdInt, scheduleDate, startTime, endTime, location, maxVolunteersInt, table);
                 scheduleFrame.dispose();
             }
         });

@@ -1,6 +1,5 @@
 package Controller;
 
-import Model.CommunityService;
 import Model.Schedule;
 import Model.Session;
 import Model.Volunteer;
@@ -9,8 +8,6 @@ import View.Volunteer.VolunteerRefreshTable;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class VolunteerController {
     public static void populateCommunityService(JTable table) {
@@ -202,69 +199,6 @@ public class VolunteerController {
         informationPanel.repaint();
     }
 
-    public static void populateVolunteerParticipation(JTable table) {
-        Volunteer volunteer = Session.getLoggedInVolunteer();
-
-        if (volunteer == null) {
-            System.out.println("No volunteer is logged in.");
-            return;
-        }
-
-        int volunteerId = volunteer.getId();
-
-        String query = """
-        SELECT 
-            cs.service_name, 
-            vp.confirmation_status, 
-            vh.date_logged, 
-            vh.hours_logged
-        FROM community_service cs
-        JOIN schedule s ON cs.service_id = s.service_id
-        JOIN volunteer_participation vp ON s.schedule_id = vp.schedule_id
-        LEFT JOIN volunteer_hours vh 
-            ON vp.volunteer_id = vh.volunteer_id 
-            AND vp.schedule_id = vh.schedule_id
-        WHERE vp.volunteer_id = ?
-    """;
-
-        try (Connection conn = DatabaseConnection.connect();
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-
-            stmt.setInt(1, volunteerId);
-            ResultSet rs = stmt.executeQuery();
-
-            // Set column headers
-            DefaultTableModel model = (DefaultTableModel) table.getModel();
-            model.setColumnIdentifiers(new String[] {
-                    "Service Name",
-                    "Confirmation Status",
-                    "Date Logged",
-                    "Hours Logged"
-            });
-            model.setRowCount(0);
-
-            // Populate the table
-            while (rs.next()) {
-                String serviceName = rs.getString("service_name");
-                String confirmationStatus = rs.getString("confirmation_status");
-                String dateLogged = rs.getString("date_logged");
-                String hoursLogged = rs.getString("hours_logged");
-
-                model.addRow(new Object[] {
-                        serviceName,
-                        confirmationStatus,
-                        dateLogged,
-                        hoursLogged
-                });
-            }
-
-            System.out.println("Volunteer participation loaded successfully.");
-            VolunteerRefreshTable.refreshVolunteerParticipationTable(table);
-        } catch (SQLException e) {
-            System.out.println("Error fetching volunteer participation data: " + e.getMessage());
-        }
-    }
-
     // Method to get service type from community_service
     public static String getServiceType(int serviceId) {
         String query = "SELECT service_type FROM community_service WHERE service_id = ?";
@@ -372,5 +306,121 @@ public class VolunteerController {
 
         // Return -1 if the service name is not found
         return -1;
+    }
+
+    // Method to populate the volunteer hours table
+    public static void populateVolunteerParticipation(JTable table) {
+        Volunteer volunteer = Session.getLoggedInVolunteer();
+
+        // Check if a volunteer is logged in
+        if (volunteer == null) {
+            System.out.println("No volunteer is logged in.");
+            return;
+        }
+
+        int volunteerId = volunteer.getId();
+
+        // Query to fetch volunteer hours data
+        String query = """
+        SELECT 
+            cs.service_name, 
+            vh.date_logged, 
+            vh.hours_logged
+        FROM volunteer_hours vh
+        JOIN schedule s ON vh.schedule_id = s.schedule_id
+        JOIN community_service cs ON s.service_id = cs.service_id
+        WHERE vh.volunteer_id = ?
+        ORDER BY vh.date_logged DESC
+        """;
+
+        try (Connection conn = DatabaseConnection.connect();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setInt(1, volunteerId);
+            ResultSet rs = stmt.executeQuery();
+
+            // Set up table model
+            DefaultTableModel model = (DefaultTableModel) table.getModel();
+            model.setColumnIdentifiers(new String[] {
+                    "Service Name",
+                    "Date Logged",
+                    "Hours Logged"
+            });
+            model.setRowCount(0);  // Clear the table before adding new data
+
+            // Populate the table
+            while (rs.next()) {
+                String serviceName = rs.getString("service_name");
+                String dateLogged = rs.getString("date_logged");
+                String hoursLogged = rs.getString("hours_logged");
+
+                model.addRow(new Object[] {
+                        serviceName,
+                        dateLogged,
+                        hoursLogged
+                });
+            }
+
+            System.out.println("Volunteer hours loaded successfully.");
+            VolunteerRefreshTable.refreshVolunteerParticipationTable(table);
+        } catch (SQLException e) {
+            System.out.println("Error fetching volunteer hours data: " + e.getMessage());
+        }
+    }
+
+    // Method to add volunteer hours
+    public static boolean addVolunteerHours(int volunteerId, int scheduleId, String serviceDate, int serviceHours) {
+        String query = """
+        INSERT INTO volunteer_hours (volunteer_id, schedule_id, hours_logged, date_logged) 
+        VALUES (?, ?, ?, ?);
+        """;
+
+        try (Connection connection = DatabaseConnection.connect();
+             PreparedStatement stmt = connection.prepareStatement(query)) {
+
+            stmt.setInt(1, volunteerId);
+            stmt.setInt(2, scheduleId);
+            stmt.setInt(3, serviceHours);
+            stmt.setDate(4, Date.valueOf(serviceDate));
+
+            int rowsAffected = stmt.executeUpdate();
+            if (rowsAffected > 0) {
+                JOptionPane.showMessageDialog(null, "Volunteer hours added successfully.");
+                return true;
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error adding volunteer hours: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        }
+        return false;
+    }
+
+    // Method to edit volunteer hours
+    public static boolean editVolunteerHours(int hoursId, int volunteerId, int scheduleId, Date serviceDate, int serviceHours) {
+        String query = """
+        UPDATE volunteer_hours 
+        SET date_logged = ?, hours_logged = ? 
+        WHERE hours_id = ? AND volunteer_id = ? AND schedule_id = ?;
+        """;
+
+        try (Connection connection = DatabaseConnection.connect();
+             PreparedStatement stmt = connection.prepareStatement(query)) {
+
+            stmt.setDate(1, serviceDate);
+            stmt.setInt(2, serviceHours);
+            stmt.setInt(3, hoursId);
+            stmt.setInt(4, volunteerId);
+            stmt.setInt(5, scheduleId);
+
+            int rowsAffected = stmt.executeUpdate();
+            if (rowsAffected > 0) {
+                JOptionPane.showMessageDialog(null, "Volunteer hours updated successfully.");
+                return true;
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error updating volunteer hours: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
+        }
+        return false;
     }
 }
