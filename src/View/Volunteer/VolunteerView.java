@@ -18,6 +18,8 @@ import java.sql.Date;
 import static Controller.Volunteer.VolunteerController.*;
 
 public class VolunteerView {
+    private static JTable participationTable;
+
     public static void volunteerView() {
         // Main Frame Setup
         JFrame volunteerFrame = new JFrame("Volunteer");
@@ -78,7 +80,10 @@ public class VolunteerView {
         communityServiceButton.addActionListener(e ->  {
             cardLayout.show(contentPanel, "CommunityService");
         });
-        volunteerParticipationButton.addActionListener(e -> cardLayout.show(contentPanel, "Participation"));
+        volunteerParticipationButton.addActionListener(e -> {
+            cardLayout.show(contentPanel, "Participation");
+            VolunteerRefreshTable.refreshVolunteerParticipationTable(participationTable);
+        });
         volunteerProfileButton.addActionListener(e -> cardLayout.show(contentPanel, "VolunteerProfile"));
 
         logoutButton.addActionListener(e -> {
@@ -323,13 +328,13 @@ public class VolunteerView {
         //Community Service Table
         String[] columnNames = {"Service Name", "Confirmation Status", "Date Logged", "Hours Logged"};
         DefaultTableModel model = new DefaultTableModel(new Object[0][4], columnNames); // Default model with no data initially
-        JTable table = new JTable(model);
-        table.setRowHeight(30);
-        table.setFont(new Font("Arial", Font.PLAIN, 14));
-        table.setFillsViewportHeight(true);
+        participationTable = new JTable(model);
+        participationTable.setRowHeight(30);
+        participationPanel.setFont(new Font("Arial", Font.PLAIN, 14));
+        participationTable.setFillsViewportHeight(true);
 
         //Set color of cells
-        table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+        participationTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
                                                            boolean hasFocus, int row, int column) {
                 Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
@@ -338,12 +343,11 @@ public class VolunteerView {
             }
         });
 
-        JScrollPane tableScrollPane = new JScrollPane(table);
-        table.setPreferredScrollableViewportSize(new Dimension(800, 250));
+        JScrollPane tableScrollPane = new JScrollPane(participationTable);
+        participationTable.setPreferredScrollableViewportSize(new Dimension(800, 250));
         tableScrollPane.setBorder(BorderFactory.createEmptyBorder());
 
-        VolunteerRefreshTable.refreshVolunteerParticipationTable(table);
-        VolunteerController.populateVolunteerParticipation(table);
+        VolunteerController.populateVolunteerParticipation(participationTable);
 
         //Schedule Panel for Community Service
         JPanel schedulePanel = new JPanel(new BorderLayout());
@@ -417,12 +421,12 @@ public class VolunteerView {
 
         //ADD HOUR LOGS
         checkInButton.addActionListener((ActionEvent e) -> {
-            int selectedRow = table.getSelectedRow();
+            int selectedRow = participationTable.getSelectedRow();
             if (selectedRow != -1) {
-                String serviceName = String.valueOf(table.getValueAt(selectedRow, 0)); // Get the service name from the table
+                String serviceName = String.valueOf(participationTable.getValueAt(selectedRow, 0)); // Get the service name from the table
                 int serviceId = getServiceIdByName(serviceName); // Lookup service ID based on service name
                 if (serviceId != -1) {
-                    VolunteerPopUpWindows.addVolunteerHoursWindow(serviceId, table); // Pass service ID to pop-up window
+                    VolunteerPopUpWindows.addVolunteerHoursWindow(serviceId, participationTable); // Pass service ID to pop-up window
                 } else {
                     JOptionPane.showMessageDialog(participationPanel, "Service ID not found for selected service.");
                 }
@@ -433,17 +437,17 @@ public class VolunteerView {
 
         //EDIT HOUR LOGS
         checkOutButton.addActionListener((ActionEvent e) -> {
-            int selectedRow = table.getSelectedRow();
+            int selectedRow = participationTable.getSelectedRow();
             if (selectedRow != -1) {
-                String serviceName = String.valueOf(table.getValueAt(selectedRow, 0));
+                String serviceName = String.valueOf(participationTable.getValueAt(selectedRow, 0));
                 int serviceId = getServiceIdByName(serviceName); // Lookup service ID based on service name
 
                 // Extract only the service date and hours logged from the selected row
-                String dateLogged = (String) table.getValueAt(selectedRow, 2);
-                String hoursLogged = (String) table.getValueAt(selectedRow, 3);
+                String dateLogged = (String) participationTable.getValueAt(selectedRow, 2);
+                String hoursLogged = (String) participationTable.getValueAt(selectedRow, 3);
 
                 // Pass the extracted data to the pop-up window
-                VolunteerPopUpWindows.editVolunteerHoursWindow(serviceId, Date.valueOf(dateLogged), Integer.parseInt(hoursLogged), table);
+                VolunteerPopUpWindows.editVolunteerHoursWindow(serviceId, Date.valueOf(dateLogged), Integer.parseInt(hoursLogged), participationTable);
             } else {
                 JOptionPane.showMessageDialog(participationPanel, "Please select a service first.");
             }
@@ -453,9 +457,9 @@ public class VolunteerView {
         schedulePanel.add(informationPanel, BorderLayout.CENTER);
         schedulePanel.add(buttonPanel, BorderLayout.SOUTH);
 
-        if (table.getRowCount() > 0) {
-            table.setRowSelectionInterval(0, 0); // Select first row
-            String firstServiceName = (String) table.getValueAt(0, 0); // Get service name
+        if (participationTable.getRowCount() > 0) {
+            participationTable.setRowSelectionInterval(0, 0); // Select first row
+            String firstServiceName = (String) participationTable.getValueAt(0, 0); // Get service name
             int firstServiceId = VolunteerController.getServiceIdByName(firstServiceName); // Convert to service ID
 
             if (firstServiceId != -1) {
@@ -463,11 +467,11 @@ public class VolunteerView {
             }
         }
 
-        table.getSelectionModel().addListSelectionListener(e -> {
+        participationTable.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
-                int selectedRow = table.getSelectedRow();
+                int selectedRow = participationTable.getSelectedRow();
                 if (selectedRow != -1) {
-                    String selectedServiceName = (String) table.getValueAt(selectedRow, 0);
+                    String selectedServiceName = (String) participationTable.getValueAt(selectedRow, 0);
                     int selectedServiceId = VolunteerController.getServiceIdByName(selectedServiceName);
 
                     if (selectedServiceId != -1) {
