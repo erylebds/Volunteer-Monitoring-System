@@ -7,12 +7,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="ADD HOURS AND EDIT HOURS DONE">
+    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="ADDED COMMENTS ON SOME CLASSES">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/DatabaseConnection.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/DatabaseConnection.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/Organization/OrganizationRefreshTable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/Organization/OrganizationRefreshTable.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/Volunteer/VolunteerRefreshTable.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/Volunteer/VolunteerRefreshTable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/DatabaseConnection.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/DatabaseConnection.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,29 +51,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.DatabaseConnection.executor": "Run",
-    "Application.JavaVM.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "D:/Programming Projects/IdeaProjects/cs221_teambangan",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "configurable.group.appearance",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.DatabaseConnection.executor&quot;: &quot;Run&quot;,
+    &quot;Application.JavaVM.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/Programming Projects/IdeaProjects/cs221_teambangan&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.appearance&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="F:\IdeaProjects\TeamBangan" />
@@ -132,7 +130,8 @@
       <workItem from="1746626992916" duration="7758000" />
       <workItem from="1746712086388" duration="14392000" />
       <workItem from="1746799355175" duration="14096000" />
-      <workItem from="1746887113713" duration="9462000" />
+      <workItem from="1746887113713" duration="9522000" />
+      <workItem from="1746970606170" duration="400000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />
@@ -198,7 +197,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746898339893</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="ADDED COMMENTS ON SOME CLASSES">
+      <option name="closed" value="true" />
+      <created>1746899218481</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1746899218481</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -223,7 +230,8 @@
     <MESSAGE value="SCHEDULE TABLE FIXED" />
     <MESSAGE value="VOLUNTEER PARTICIPATION TABLE FIXED" />
     <MESSAGE value="ADD HOURS AND EDIT HOURS DONE" />
-    <option name="LAST_COMMIT_MESSAGE" value="ADD HOURS AND EDIT HOURS DONE" />
+    <MESSAGE value="ADDED COMMENTS ON SOME CLASSES" />
+    <option name="LAST_COMMIT_MESSAGE" value="ADDED COMMENTS ON SOME CLASSES" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

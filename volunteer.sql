@@ -145,38 +145,31 @@ UNLOCK TABLES;
 DROP TABLE IF EXISTS `volunteer_hours`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-
 CREATE TABLE `volunteer_hours` (
-                                   `hours_id` int NOT NULL AUTO_INCREMENT,  -- Set AUTO_INCREMENT here
-                                   `volunteer_id` int NOT NULL,
-                                   `schedule_id` int NOT NULL,
-                                   `hours_logged` int NOT NULL,
-                                   `date_logged` date NOT NULL,
-                                   PRIMARY KEY (`hours_id`),
-                                   KEY `fk_schedule_id_hours` (`schedule_id`),
-                                   KEY `fk_volunteer_participation` (`volunteer_id`,`schedule_id`),
-                                   CONSTRAINT `fk_schedule_id_hours` FOREIGN KEY (`schedule_id`) REFERENCES `schedule` (`schedule_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
-                                   CONSTRAINT `fk_volunteer_id_hours` FOREIGN KEY (`volunteer_id`) REFERENCES `volunteer` (`volunteer_id`),
-                                   CONSTRAINT `fk_volunteer_participation` FOREIGN KEY (`volunteer_id`, `schedule_id`) REFERENCES `volunteer_participation` (`volunteer_id`, `schedule_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
--- Insert sample data without specifying the `hours_id`
+  `hours_id` int NOT NULL AUTO_INCREMENT,
+  `volunteer_id` int NOT NULL,
+  `schedule_id` int NOT NULL,
+  `hours_logged` int NOT NULL,
+  `date_logged` date NOT NULL,
+  PRIMARY KEY (`hours_id`),
+  KEY `fk_schedule_id_hours` (`schedule_id`),
+  KEY `fk_volunteer_participation` (`volunteer_id`,`schedule_id`),
+  CONSTRAINT `fk_schedule_id_hours` FOREIGN KEY (`schedule_id`) REFERENCES `schedule` (`schedule_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `fk_volunteer_id_hours` FOREIGN KEY (`volunteer_id`) REFERENCES `volunteer` (`volunteer_id`),
+  CONSTRAINT `fk_volunteer_participation` FOREIGN KEY (`volunteer_id`, `schedule_id`) REFERENCES `volunteer_participation` (`volunteer_id`, `schedule_id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `volunteer_hours`
+--
+
 LOCK TABLES `volunteer_hours` WRITE;
 /*!40000 ALTER TABLE `volunteer_hours` DISABLE KEYS */;
-INSERT INTO `volunteer_hours` (`volunteer_id`, `schedule_id`, `hours_logged`, `date_logged`) VALUES
-                                                                                                 (1, 1, 4, '2025-03-20'),
-                                                                                                 (2, 2, 3, '2025-03-22'),
-                                                                                                 (3, 3, 5, '2025-03-25'),
-                                                                                                 (4, 4, 4, '2025-03-27'),
-                                                                                                 (5, 5, 3, '2025-03-29'),
-                                                                                                 (6, 6, 5, '2025-03-31'),
-                                                                                                 (7, 7, 6, '2025-04-03'),
-                                                                                                 (8, 8, 3, '2025-04-05'),
-                                                                                                 (9, 9, 4, '2025-04-07'),
-                                                                                                 (10, 10, 5, '2025-04-10');
+INSERT INTO `volunteer_hours` VALUES (1,1,1,6,'2025-03-20'),(2,2,2,3,'2025-03-22'),(3,3,3,5,'2025-03-25'),(4,4,4,4,'2025-03-27'),(5,5,5,3,'2025-03-29'),(6,6,6,5,'2025-03-31'),(7,7,7,6,'2025-04-03'),(8,8,8,3,'2025-04-05'),(9,9,9,4,'2025-04-07'),(10,10,10,5,'2025-04-10'),(11,1,5,5,'2025-06-23');
 /*!40000 ALTER TABLE `volunteer_hours` ENABLE KEYS */;
 UNLOCK TABLES;
+
 --
 -- Table structure for table `volunteer_participation`
 --
@@ -202,7 +195,7 @@ CREATE TABLE `volunteer_participation` (
 
 LOCK TABLES `volunteer_participation` WRITE;
 /*!40000 ALTER TABLE `volunteer_participation` DISABLE KEYS */;
-INSERT INTO `volunteer_participation` VALUES (1,1,'Confirmed','Coordinator'),(2,2,'Pending','Assistant'),(3,3,'Confirmed','Attendee'),(4,4,'Confirmed','Coordinator'),(5,5,'Pending','Assistant'),(6,6,'Confirmed','Attendee'),(7,7,'Pending','Coordinator'),(8,8,'Confirmed','Attendee'),(9,9,'Confirmed','Assistant'),(10,10,'Pending','Attendee');
+INSERT INTO `volunteer_participation` VALUES (1,1,'Confirmed','Coordinator'),(1,2,'Pending','Attendee'),(1,3,'Pending','Attendee'),(1,4,'Pending','Attendee'),(1,5,'Pending','Attendee'),(2,2,'Pending','Assistant'),(3,3,'Confirmed','Attendee'),(4,4,'Confirmed','Coordinator'),(5,5,'Pending','Assistant'),(6,6,'Confirmed','Attendee'),(7,7,'Pending','Coordinator'),(8,8,'Confirmed','Attendee'),(9,9,'Confirmed','Assistant'),(10,10,'Pending','Attendee');
 /*!40000 ALTER TABLE `volunteer_participation` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -215,4 +208,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-05-09  0:17:28
+-- Dump completed on 2025-05-11 21:47:11
