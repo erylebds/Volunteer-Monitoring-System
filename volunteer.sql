@@ -209,3 +209,23 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2025-05-11 21:47:11
+CREATE DEFINER=`root`@`localhost` PROCEDURE `AddVolunteer`(
+    IN p_first_name VARCHAR(255),
+    IN p_last_name VARCHAR(255),
+    IN p_email VARCHAR(255),
+    IN p_password VARCHAR(255),
+    IN p_phone_number VARCHAR(15)
+)
+BEGIN
+    -- Check if email already exists
+    IF EXISTS (SELECT 1 FROM volunteer WHERE email = p_email) THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Email already exists for another volunteer';
+    ELSE
+        INSERT INTO volunteer (
+            volunteer_id, first_name, last_name, email, password, phone_number, status, date_joined
+        ) VALUES (
+            NULL, p_first_name, p_last_name, p_email, p_password, p_phone_number, 'Active', CURDATE()
+        );
+    END IF;
+END
