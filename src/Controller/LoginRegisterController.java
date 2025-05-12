@@ -4,10 +4,7 @@ import Model.Session;
 import Model.Volunteer;
 import Model.Organization;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 
 /**
  * Controller class responsible for handling user login and registration for both volunteers and organizations.
@@ -136,22 +133,19 @@ public class LoginRegisterController {
      * @return true if the registration is successful, false otherwise
      */
     public static boolean register(String email, String password, String firstName, String lastName, String phone) {
-        String query = "INSERT INTO volunteer (first_name, last_name, email, password, phone_number, status, date_joined) VALUES (?, ?, ?, ?, ?, 'Active', NOW())";
+        try (Connection conn = DatabaseConnection.connect()) {
+            String query = "{ CALL AddVolunteer(?,?,?,?,?) }";
+            CallableStatement stmt = conn.prepareCall(query);
 
-        try (Connection conn = DatabaseConnection.connect();
-             PreparedStatement stmt = conn.prepareStatement(query)) {
-
-            // Set parameters for the prepared statement
+            // Set parameters for the callable statement
             stmt.setString(1, firstName);
             stmt.setString(2, lastName);
             stmt.setString(3, email);
-            stmt.setString(4, password);
-            stmt.setString(5, phone);
+            stmt.setString(4,password);
+            stmt.setString(5,phone);
 
-            // Execute the update and return true if at least one row is inserted
-            int rowsInserted = stmt.executeUpdate();
-            return rowsInserted > 0;
-
+            stmt.execute();
+            return true;
         } catch (SQLException e) {
             // Print error message and return false in case of any SQLException
             System.out.println("Register error: " + e.getMessage());
