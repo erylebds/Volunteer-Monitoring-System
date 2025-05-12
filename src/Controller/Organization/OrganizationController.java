@@ -1,7 +1,9 @@
 package Controller.Organization;
 
 import Controller.DatabaseConnection;
+import Model.Organization;
 import Model.Session;
+import Model.Volunteer;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -388,5 +390,54 @@ public class OrganizationController {
             e.printStackTrace();
             JOptionPane.showMessageDialog(null, "Error loading volunteer hour logs.", "Database Error", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    public static boolean updateOrganizationProfile(Organization organization) {
+        String query = "UPDATE organization SET org_name = ?, contact_info = ?, address = ?, password = ?, website = ?, mission_statement = ? WHERE org_id = ?";
+
+        try (Connection conn = DatabaseConnection.connect();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, organization.getOrgName());
+            stmt.setString(2, organization.getContactInfo());
+            stmt.setString(3, organization.getAddress());
+            stmt.setString(4, organization.getPassword());
+            stmt.setString(5, organization.getWebsite());
+            stmt.setString(6, organization.getMissionStatement());
+            stmt.setInt(7, organization.getOrgID());
+
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error updating organization: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public static void refreshOrganizationProfile(JPanel informationPanel) {
+        Organization currentVolunteer = Session.getLoggedInOrganization();
+
+        // Update Labels inside the Volunteer Profile Information Panel
+        JLabel orgIDLabel = (JLabel) informationPanel.getComponent(1);
+        orgIDLabel.setText(String.valueOf(currentVolunteer.getOrgID()));
+
+        JLabel orgNameLabel = (JLabel) informationPanel.getComponent(3);
+        orgNameLabel.setText(currentVolunteer.getOrgName());
+
+        JLabel contactInfoLabel = (JLabel) informationPanel.getComponent(5);
+        contactInfoLabel.setText(currentVolunteer.getContactInfo());
+
+        JLabel websiteLabel = (JLabel) informationPanel.getComponent(7);
+        websiteLabel.setText(currentVolunteer.getWebsite());
+
+        JLabel addressLabel = (JLabel) informationPanel.getComponent(9);
+        addressLabel.setText(currentVolunteer.getAddress());
+
+        JLabel missionStatementLabel = (JLabel) informationPanel.getComponent(11);
+        missionStatementLabel.setText(currentVolunteer.getMissionStatement());
+
+        informationPanel.revalidate();
+        informationPanel.repaint();
     }
 }

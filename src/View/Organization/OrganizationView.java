@@ -1,6 +1,7 @@
 package View.Organization;
 
 import Controller.Organization.OrganizationController;
+import Controller.Organization.OrganizationRefreshTable;
 import Controller.Volunteer.VolunteerController;
 import Model.Organization;
 import Model.Session;
@@ -15,6 +16,8 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 
 public class OrganizationView {
+    private static JTable hourLogsTable, participationTable;
+
     public static void organizationView() {
         // Main Frame Setup
         JFrame organizationFrame = new JFrame("Organization");
@@ -80,7 +83,11 @@ public class OrganizationView {
         //Button Functions
         ServiceButton.addActionListener(e -> cardLayout.show(contentPanel, "Service"));
         volunteersButton.addActionListener(e -> cardLayout.show(contentPanel, "Volunteers"));
-        volunteerLogsButton.addActionListener(e -> cardLayout.show(contentPanel, "VolunteerLogs"));
+        volunteerLogsButton.addActionListener(e -> {
+            cardLayout.show(contentPanel, "VolunteerLogs");
+            OrganizationRefreshTable.refreshVolunteerParticipationRecordsTable(participationTable);
+            OrganizationRefreshTable.refreshVolunteerHourLogsTable(hourLogsTable);
+        });
         organizationProfileButton.addActionListener(e -> cardLayout.show(contentPanel, "OrganizationProfile"));
 
         logoutButton.addActionListener(e -> {
@@ -456,17 +463,17 @@ public class OrganizationView {
         // Volunteer Participation Records Table
         String[] volunteerParticipationColumns = {"Volunteer ID", "Service ID", "Schedule ID", "Location", "First Name", "Last Name", "Phone Number"};
         DefaultTableModel volunteerParticipationModel = new DefaultTableModel(new Object[0][7], volunteerParticipationColumns);
-        JTable volunteerParticipationTable = new JTable(volunteerParticipationModel);
-        volunteerParticipationTable.setRowHeight(30);
-        volunteerParticipationTable.setFont(new Font("Arial", Font.PLAIN, 14));
-        JScrollPane volunteerParticipationScrollPane = new JScrollPane(volunteerParticipationTable);
+        participationTable = new JTable(volunteerParticipationModel);
+        participationTable.setRowHeight(30);
+        participationTable.setFont(new Font("Arial", Font.PLAIN, 14));
+        JScrollPane volunteerParticipationScrollPane = new JScrollPane(participationTable);
         volunteerParticipationScrollPane.setPreferredSize(new Dimension(600, 250));
 
-        OrganizationController.populateVolunteerParticipationRecordsTable(volunteerParticipationTable);
+        OrganizationController.populateVolunteerParticipationRecordsTable(participationTable);
         volunteerParticipationContainer.add(volunteerParticipationScrollPane, BorderLayout.CENTER);
 
         // Set alternating row colors
-        volunteerParticipationTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+        participationTable.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected,
                                                            boolean hasFocus, int row, int column) {
                 Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
@@ -488,7 +495,7 @@ public class OrganizationView {
         // Volunteer Hour Logs Table
         String[] hourLogsColumns = {"Volunteer ID", "Service ID", "Schedule ID", "Hours ID", "Date Logged", "Hours Logged"};
         DefaultTableModel hourLogsModel = new DefaultTableModel(new Object[0][6], hourLogsColumns);
-        JTable hourLogsTable = new JTable(hourLogsModel);
+        hourLogsTable = new JTable(hourLogsModel);
         hourLogsTable.setRowHeight(30);
         hourLogsTable.setFont(new Font("Arial", Font.PLAIN, 14));
         JScrollPane hourLogsScrollPane = new JScrollPane(hourLogsTable);
@@ -655,7 +662,7 @@ public class OrganizationView {
         editProfileFrame.setLocationRelativeTo(null);
         editProfileFrame.setLayout(new BorderLayout());
 
-        Volunteer currentUser = Session.getLoggedInVolunteer();
+        Organization currentUser = Session.getLoggedInOrganization();
 
         JPanel mainPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
@@ -669,11 +676,23 @@ public class OrganizationView {
 
         gbc.gridx = 1;
         gbc.insets = new Insets(10, 5, 10, 20);
-        JTextField emailField = new JTextField(currentUser.getEmail());
-        emailField.setPreferredSize(new Dimension(200, 25));
-        emailField.setEditable(false);
-        RoundedBorder.createTextFieldRoundedBorder(emailField, 10, Color.WHITE, Color.BLACK);
-        mainPanel.add(emailField, gbc);
+        JTextField nameField = new JTextField(String.valueOf(currentUser.getOrgName()));
+        nameField.setPreferredSize(new Dimension(200, 25));
+        RoundedBorder.createTextFieldRoundedBorder(nameField, 10, Color.WHITE, Color.BLACK);
+        mainPanel.add(nameField, gbc);
+
+        //Password
+        gbc.gridy++;
+        gbc.gridx = 0;
+        gbc.insets = new Insets(10, 20, 10, 50);
+        mainPanel.add(new JLabel("Password:"), gbc);
+
+        gbc.gridx = 1;
+        gbc.insets = new Insets(10, 5, 10, 20);
+        JPasswordField passwordField = new JPasswordField(currentUser.getPassword());
+        passwordField.setPreferredSize(new Dimension(200, 25));
+        RoundedBorder.createTextFieldRoundedBorder(passwordField, 10, Color.WHITE, Color.BLACK);
+        mainPanel.add(passwordField, gbc);
 
         //Contact Information
         gbc.gridy++;
@@ -683,10 +702,10 @@ public class OrganizationView {
 
         gbc.gridx = 1;
         gbc.insets = new Insets(10, 5, 10, 20);
-        JPasswordField passwordField = new JPasswordField(currentUser.getPassword());
-        passwordField.setPreferredSize(new Dimension(200, 25));
-        RoundedBorder.createTextFieldRoundedBorder(passwordField, 10, Color.WHITE, Color.BLACK);
-        mainPanel.add(passwordField, gbc);
+        JTextField contactInfoField = new JTextField(currentUser.getContactInfo());
+        contactInfoField.setPreferredSize(new Dimension(200, 25));
+        RoundedBorder.createTextFieldRoundedBorder(contactInfoField, 10, Color.WHITE, Color.BLACK);
+        mainPanel.add(contactInfoField, gbc);
 
         //Website
         gbc.gridy++;
@@ -694,10 +713,10 @@ public class OrganizationView {
         mainPanel.add(new JLabel("Website:"), gbc);
 
         gbc.gridx = 1;
-        JTextField firstNameField = new JTextField(currentUser.getFirstName());
-        firstNameField.setPreferredSize(new Dimension(200, 25));
-        RoundedBorder.createTextFieldRoundedBorder(firstNameField, 10, Color.WHITE, Color.BLACK);
-        mainPanel.add(firstNameField, gbc);
+        JTextField websiteField = new JTextField(currentUser.getWebsite());
+        websiteField.setPreferredSize(new Dimension(200, 25));
+        RoundedBorder.createTextFieldRoundedBorder(websiteField, 10, Color.WHITE, Color.BLACK);
+        mainPanel.add(websiteField, gbc);
 
         //Address
         gbc.gridy++;
@@ -705,10 +724,10 @@ public class OrganizationView {
         mainPanel.add(new JLabel("Address:"), gbc);
 
         gbc.gridx = 1;
-        JTextField lastNameField = new JTextField(currentUser.getLastName());
-        lastNameField.setPreferredSize(new Dimension(200, 25));
-        RoundedBorder.createTextFieldRoundedBorder(lastNameField, 10, Color.WHITE, Color.BLACK);
-        mainPanel.add(lastNameField, gbc);
+        JTextField addressField = new JTextField(currentUser.getAddress());
+        addressField.setPreferredSize(new Dimension(200, 25));
+        RoundedBorder.createTextFieldRoundedBorder(addressField, 10, Color.WHITE, Color.BLACK);
+        mainPanel.add(addressField, gbc);
 
         //Mission Statement
         gbc.gridy++;
@@ -716,10 +735,10 @@ public class OrganizationView {
         mainPanel.add(new JLabel("Mission Statement:"), gbc);
 
         gbc.gridx = 1;
-        JTextField phoneField = new JTextField(currentUser.getPhoneNumber());
-        phoneField.setPreferredSize(new Dimension(200, 25));
-        RoundedBorder.createTextFieldRoundedBorder(phoneField, 10, Color.WHITE, Color.BLACK);
-        mainPanel.add(phoneField, gbc);
+        JTextField missionStatementField = new JTextField(currentUser.getMissionStatement());
+        missionStatementField.setPreferredSize(new Dimension(200, 25));
+        RoundedBorder.createTextFieldRoundedBorder(missionStatementField, 10, Color.WHITE, Color.BLACK);
+        mainPanel.add(missionStatementField, gbc);
 
         //Buttons
         JPanel buttonPanel = new JPanel();
@@ -737,28 +756,33 @@ public class OrganizationView {
 
         // Save button logic
         saveButton.addActionListener(e -> {
-            String password = new String(passwordField.getPassword());
-            String firstName = firstNameField.getText();
-            String lastName = lastNameField.getText();
-            String phone = phoneField.getText();
+            String orgName = nameField.getText();
+            String contactInfo = contactInfoField.getText();
+            String address = addressField.getText();
+            String password = passwordField.getText();
+            String website = websiteField.getText();
+            String missionStatement = missionStatementField.getText();
 
-            if (password.isEmpty() || firstName.isEmpty() || lastName.isEmpty() || phone.isEmpty()) {
-                JOptionPane.showMessageDialog(editProfileFrame, "Please fill in all fields.", "Error", JOptionPane.ERROR_MESSAGE);
+            if (orgName.isEmpty() || contactInfo.isEmpty() || address.isEmpty() || password.isEmpty() || website.isEmpty() || missionStatement.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Please fill in all fields.");
             } else {
+                currentUser.setOrgName(orgName);
+                currentUser.setContactInfo(contactInfo);
+                currentUser.setAddress(address);
                 currentUser.setPassword(password);
-                currentUser.setFirstName(firstName);
-                currentUser.setLastName(lastName);
-                currentUser.setPhoneNumber(phone);
+                currentUser.setWebsite(website);
+                currentUser.setMissionStatement(missionStatement);
 
-                boolean success = VolunteerController.updateVolunteerProfile(currentUser);
+                boolean success = OrganizationController.updateOrganizationProfile(currentUser);
 
                 if (success) {
-                    Session.setLoggedInVolunteer(currentUser);
-                    JOptionPane.showMessageDialog(editProfileFrame, "Edit successful!");
+                    Session.setLoggedInOrganization(currentUser);
+                    JOptionPane.showMessageDialog(null, "Profile updated successfully.");
                     editProfileFrame.dispose();
 
+                    OrganizationController.refreshOrganizationProfile(informationPanel);
                 } else {
-                    JOptionPane.showMessageDialog(editProfileFrame, "Edit failed.", "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(null, "Failed to update profile.");
                 }
             }
         });

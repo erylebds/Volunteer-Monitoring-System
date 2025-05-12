@@ -9,7 +9,9 @@
   <component name="ChangeListManager">
     <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="SQL SCHEMA UPDATE">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Volunteer/VolunteerView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Controller/Organization/OrganizationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/Organization/OrganizationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -131,6 +133,7 @@
       <workItem from="1746799355175" duration="14096000" />
       <workItem from="1746887113713" duration="9522000" />
       <workItem from="1746970606170" duration="2924000" />
+      <workItem from="1747056469542" duration="3347000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />

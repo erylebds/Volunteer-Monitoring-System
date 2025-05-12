@@ -99,8 +99,10 @@ public class LoginRegisterController {
                 // Create an Organization object and populate it with the database data
                 Organization organization = new Organization();
                 organization.setOrgID(orgId);
+                organization.setOrgName(orgName);
                 organization.setContactInfo(contactInfo);
                 organization.setAddress(address);
+                organization.setPassword(password);
                 organization.setWebsite(website);
                 organization.setMissionStatement(missionStatement);
 
