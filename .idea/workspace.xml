@@ -7,11 +7,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="SQL SCHEMA UPDATE">
+    <list default="true" id="0f97f81c-c120-46d4-a3bb-c0a31ae5eb7f" name="Changes" comment="UPDATED ORGANIZATION PROFILE AND VOLUNTEER LOGS PANEL">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/LoginRegisterController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Controller/Organization/OrganizationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Controller/Organization/OrganizationController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/View/Organization/OrganizationView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/TeamBangan/Controller/LoginRegisterController.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,7 +131,7 @@
       <workItem from="1746799355175" duration="14096000" />
       <workItem from="1746887113713" duration="9522000" />
       <workItem from="1746970606170" duration="2924000" />
-      <workItem from="1747056469542" duration="3347000" />
+      <workItem from="1747056469542" duration="5243000" />
     </task>
     <task id="LOCAL-00001" summary="Volunteer done. Project File upload.">
       <option name="closed" value="true" />
@@ -215,7 +213,15 @@
       <option name="project" value="LOCAL" />
       <updated>1746971286275</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="UPDATED ORGANIZATION PROFILE AND VOLUNTEER LOGS PANEL">
+      <option name="closed" value="true" />
+      <created>1747060083541</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1747060083541</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -242,7 +248,8 @@
     <MESSAGE value="ADD HOURS AND EDIT HOURS DONE" />
     <MESSAGE value="ADDED COMMENTS ON SOME CLASSES" />
     <MESSAGE value="SQL SCHEMA UPDATE" />
-    <option name="LAST_COMMIT_MESSAGE" value="SQL SCHEMA UPDATE" />
+    <MESSAGE value="UPDATED ORGANIZATION PROFILE AND VOLUNTEER LOGS PANEL" />
+    <option name="LAST_COMMIT_MESSAGE" value="UPDATED ORGANIZATION PROFILE AND VOLUNTEER LOGS PANEL" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
